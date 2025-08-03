@@ -1,42 +1,53 @@
-import { Graphics, Container } from "pixi.js";
+import { Graphics, Rectangle } from 'pixi.js';
 
-let vx = 4;
-let vy = -4;
+// export type Ball = Graphics & { vx: number; vy: number };
+export function createBall(): Ball {
+  const ball = new Graphics() as Ball;
 
-export function createBall(): Graphics {
-  const ball = new Graphics();
-  ball.beginFill(0xff0000);
+  ball.beginFill(0xffffff);
   ball.drawCircle(0, 0, 10);
   ball.endFill();
+
   ball.x = 400;
   ball.y = 300;
+
+  // Добавляем свойства скорости
+  ball.vx = 5;
+  ball.vy = -5;
+
   return ball;
 }
 
-export function moveBall(ball: Graphics, paddle: Graphics, blocks: Graphics[], screen: any) {
-  ball.x += vx;
-  ball.y += vy;
+// @ts-ignore добавляем свойства динамически
+interface Ball extends Graphics {
+  vx: number;
+  vy: number;
+}
 
-  // Стенки
-  if (ball.x < 10 || ball.x > screen.width - 10) vx *= -1;
-  if (ball.y < 10) vy *= -1;
+export function moveBall(ball: Ball, paddle: Graphics, blocks: Graphics[], screen: Rectangle) {
+  ball.x += ball.vx;
+  ball.y += ball.vy;
 
-  // Платформа
-  if (
-    ball.y + 10 >= paddle.y &&
-    ball.x >= paddle.x &&
-    ball.x <= paddle.x + paddle.width &&
-    ball.y <= paddle.y + paddle.height
-  ) {
-    vy *= -1;
+  // Столкновение с краями окна
+  if (ball.x <= 10 || ball.x >= screen.width - 10) {
+    ball.vx *= -1;
+  }
+  if (ball.y <= 10) {
+    ball.vy *= -1;
+  }
+
+  // Столкновение с платформой
+  const paddleRect = new Rectangle(paddle.x, paddle.y, 100, 20);
+  if (ball.y + 10 >= paddle.y && ball.x >= paddle.x && ball.x <= paddle.x + 100) {
+    ball.vy *= -1;
     ball.y = paddle.y - 10;
   }
 
-  // Падение
+  // Если мяч упал ниже экрана — reset position
   if (ball.y > screen.height) {
     ball.x = 400;
-    ball.y = 300;
-    vx = 4;
-    vy = -4;
+    ball.y = 540;
+    ball.vx = 5;
+    ball.vy = -5;
   }
 }
