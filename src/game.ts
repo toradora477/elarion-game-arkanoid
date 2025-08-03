@@ -1,8 +1,7 @@
 import { Application, Container } from 'pixi.js';
-// import { createPaddle, movePaddle } from './components/Paddle';
 import { Paddle } from './components/Paddle';
-import { createBall, moveBall } from './components/Ball';
-import { createBlocks, checkBlockCollision } from './components/Blocks';
+import { Ball } from './components/Ball';
+import { Blocks } from './components/Blocks';
 
 export function initGame(app: Application) {
   const stage = app.stage;
@@ -10,12 +9,10 @@ export function initGame(app: Application) {
   stage.addChild(gameContainer);
 
   const paddle = new Paddle();
+  const ball = new Ball();
+  const blocks = new Blocks();
 
-  // const paddle = createPaddle();
-  const ball = createBall();
-  const blocks = createBlocks();
-
-  gameContainer.addChild(paddle, ball, ...blocks);
+  gameContainer.addChild(paddle, ball, ...blocks.blocks);
 
   const keys: Record<string, boolean> = {};
   window.addEventListener('keydown', (e) => (keys[e.code] = true));
@@ -23,8 +20,7 @@ export function initGame(app: Application) {
 
   app.ticker.add(() => {
     paddle.update(keys, app.screen);
-    // movePaddle(paddle, keys, app.screen);
-    moveBall(ball, paddle, blocks, app.screen);
-    checkBlockCollision(ball, blocks, gameContainer);
+    ball.update(paddle, app.screen);
+    blocks.checkCollision(ball, gameContainer);
   });
 }
