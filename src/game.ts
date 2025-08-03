@@ -1,7 +1,5 @@
-import { Application, Container } from 'pixi.js';
-import { Paddle } from './components/Paddle';
-import { Ball } from './components/Ball';
-import { Blocks } from './components/Blocks';
+import { Application, Container } from 'pixi.js'; 
+import { Blocks , Ball , Paddle} from './components';
 
 export function initGame(app: Application) {
   const stage = app.stage;

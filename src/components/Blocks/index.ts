@@ -1,7 +1,7 @@
 import { Graphics, Container } from 'pixi.js';
-import { Ball } from './Ball';
+import { Ball } from '..';
 
-export class Blocks {
+  class Blocks {
   public blocks: Graphics[] = [];
 
   constructor() {
@@ -40,3 +40,5 @@ export class Blocks {
     }
   }
 }
+
+export default Blocks;

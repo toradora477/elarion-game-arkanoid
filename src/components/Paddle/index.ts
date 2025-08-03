@@ -1,5 +1,5 @@
 import { Graphics, Rectangle } from 'pixi.js';
-import { GAME_WIDTH, PADDLE_WIDTH, PADDLE_HEIGHT } from '../constants/gameConfig';
+import { GAME_WIDTH, PADDLE_WIDTH, PADDLE_HEIGHT } from '../../constants/gameConfig';
 
 export class Paddle extends Graphics {
   vx: number = 0;
@@ -31,3 +31,5 @@ export class Paddle extends Graphics {
     if (this.x + PADDLE_WIDTH > screen.width) this.x = screen.width - PADDLE_WIDTH;
   }
 }
+
+export default Paddle;

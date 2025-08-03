@@ -1,7 +1,7 @@
 import { Graphics, Rectangle } from 'pixi.js';
-import { Paddle } from './Paddle';
+import { Paddle } from '../Paddle';
 
-export class Ball extends Graphics {
+ class Ball extends Graphics {
   public vx: number;
   public vy: number;
 
@@ -52,3 +52,5 @@ export class Ball extends Graphics {
     this.vy *= -1;
   }
 }
+
+export default Ball;
