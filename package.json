@@ -1,0 +1,29 @@
+{
+  "name": "elarion-game-arkanoid",
+  "version": "1.0.0",
+  "description": "To make it easy for you to get started with GitLab, here's a list of recommended next steps.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+     "dev": "vite"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://gitlab.com/toradora477/elarion-game-arkanoid.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://gitlab.com/toradora477/elarion-game-arkanoid/issues"
+  },
+  "homepage": "https://gitlab.com/toradora477/elarion-game-arkanoid#readme",
+  "dependencies": {
+    "pixi.js": "^8.11.0"
+  },
+  "devDependencies": {
+    "@types/pixi.js": "^5.0.0",
+    "typescript": "^5.9.2",
+    "vite": "^7.0.6"
+  }
+}
