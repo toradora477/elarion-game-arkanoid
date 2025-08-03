@@ -8,7 +8,17 @@ function createWindow() {
   });
 
   win.loadURL('http://localhost:5173');
+
+  // Обработчик закрытия окна
+  win.on('closed', () => {
+    // Здесь можно что-то делать, если нужно
+  });
 }
+
+// Когда все окна закрыты — завершаем приложение (и процесс)
+app.on('window-all-closed', () => {
+  app.quit();
+});
 
 app.whenReady().then(() => {
   createWindow();
