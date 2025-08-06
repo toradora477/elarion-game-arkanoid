@@ -6,9 +6,9 @@ export function initGame(app: Application) {
   const gameContainer = new Container();
   stage.addChild(gameContainer);
 
-  const paddle = new Paddle();
+  const paddle = new Paddle(app.screen);
   const ball = new Ball();
-  const blocks = new Blocks();
+  const blocks = new Blocks(app.screen);
 
   gameContainer.addChild(paddle, ball, ...blocks.blocks);
 

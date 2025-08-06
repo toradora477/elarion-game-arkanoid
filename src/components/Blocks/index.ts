@@ -1,15 +1,18 @@
-import { Graphics, Container } from 'pixi.js';
+import { Graphics, Container, Rectangle } from 'pixi.js';
 import { Ball } from '..';
 
-  class Blocks {
+class Blocks {
   public blocks: Graphics[] = [];
 
-  constructor() {
+  constructor(screen: Rectangle) {
     const rows = 5;
-    const cols = 10;
-    const blockWidth = 70;
-    const blockHeight = 20;
+
+    // Расчёт параметров в зависимости от ширины экрана
     const padding = 10;
+    const cols = 12; // можно сделать динамическим, но фиксированное число проще контролировать
+    const totalPadding = padding * (cols - 1);
+    const blockWidth = (screen.width - totalPadding - 2 * padding) / cols;
+    const blockHeight = 25;
 
     for (let row = 0; row < rows; row++) {
       for (let col = 0; col < cols; col++) {
@@ -17,8 +20,10 @@ import { Ball } from '..';
         block.beginFill(0x00ff00);
         block.drawRect(0, 0, blockWidth, blockHeight);
         block.endFill();
-        block.x = col * (blockWidth + padding) + 35;
-        block.y = row * (blockHeight + padding) + 50;
+
+        block.x = padding + col * (blockWidth + padding);
+        block.y = 50 + row * (blockHeight + padding);
+
         this.blocks.push(block);
       }
     }
@@ -27,12 +32,7 @@ import { Ball } from '..';
   public checkCollision(ball: Ball, container: Container) {
     for (let i = this.blocks.length - 1; i >= 0; i--) {
       const block = this.blocks[i];
-      if (
-        ball.x > block.x &&
-        ball.x < block.x + block.width &&
-        ball.y > block.y &&
-        ball.y < block.y + block.height
-      ) {
+      if (ball.x > block.x && ball.x < block.x + block.width && ball.y > block.y && ball.y < block.y + block.height) {
         ball.bounceY();
         container.removeChild(block);
         this.blocks.splice(i, 1);
