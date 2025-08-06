@@ -1,81 +1,105 @@
 import * as PIXI from 'pixi.js';
 import { initGame } from '../../game';
 
-export function initMenu(app: PIXI.Application) {
-  const stage = app.stage;
-  const menuContainer = new PIXI.Container();
-  stage.addChild(menuContainer);
+export class Menu {
+  private app: PIXI.Application;
+  private menuContainer: PIXI.Container;
+  private bgGraphics: PIXI.Graphics;
+  private particles: { x: number; y: number; radius: number; speed: number }[] = [];
+  private glow: number = 0;
 
-  // ===== Название игры =====
-  const titleStyle = new PIXI.TextStyle({
-    fill: ['#ffffff', '#00ffff'],
-    fontSize: 72,
-    fontWeight: 'bold',
-    dropShadow: true,
-    dropShadowColor: '#0ff',
-    dropShadowBlur: 8,
-  });
+  constructor(app: PIXI.Application) {
+    this.app = app;
+    this.menuContainer = new PIXI.Container();
+    this.bgGraphics = new PIXI.Graphics();
 
-  const titleText = new PIXI.Text('ARKANOID', titleStyle);
-  titleText.anchor.set(0.5);
-  titleText.position.set(app.screen.width / 2, app.screen.height / 3);
-  menuContainer.addChild(titleText);
+    this.app.stage.addChild(this.menuContainer);
 
-  // ===== Кнопка "Start Game" =====
-  const buttonStyle = new PIXI.TextStyle({
-    fill: '#ffffff',
-    fontSize: 42,
-    fontWeight: 'bold',
-    stroke: '#00ffff',
-    strokeThickness: 3,
-  });
+    this.createTitle();
+    this.createStartButton();
+    this.createBackgroundParticles();
 
-  const startText = new PIXI.Text('Start Game', buttonStyle);
-  startText.anchor.set(0.5);
-  startText.position.set(app.screen.width / 2, app.screen.height / 1.8);
-  startText.interactive = true;
-  // startText.buttonMode = true;
-
-  startText.on('pointerdown', () => {
-    stage.removeChild(menuContainer);
-    initGame(app);
-  });
-
-  // ===== Анимация свечения кнопки =====
-  let glow = 0;
-  app.ticker.add(() => {
-    glow += 0.05;
-    const scale = 1 + Math.sin(glow) * 0.05;
-    startText.scale.set(scale);
-  });
-
-  menuContainer.addChild(startText);
-
-  // ===== Фоновая анимация =====
-  const bgGraphics = new PIXI.Graphics();
-  menuContainer.addChildAt(bgGraphics, 0);
-
-  const particles: { x: number; y: number; radius: number; speed: number }[] = [];
-
-  for (let i = 0; i < 50; i++) {
-    particles.push({
-      x: Math.random() * app.screen.width,
-      y: Math.random() * app.screen.height,
-      radius: Math.random() * 2 + 1,
-      speed: Math.random() * 0.5 + 0.2,
-    });
+    this.app.ticker.add(this.animateParticles.bind(this));
+    this.app.ticker.add(this.animateButtonGlow.bind(this));
   }
 
-  app.ticker.add(() => {
-    bgGraphics.clear();
-    bgGraphics.beginFill(0x00ffff, 0.1);
+  private createTitle() {
+    const titleStyle = new PIXI.TextStyle({
+      fill: ['#ffffff', '#00ffff'],
+      fontSize: 72,
+      fontWeight: 'bold',
+      dropShadow: true,
+      dropShadowColor: '#0ff',
+      dropShadowBlur: 8,
+    });
 
-    for (const p of particles) {
+    const titleText = new PIXI.Text('ARKANOID', titleStyle);
+    titleText.anchor.set(0.5);
+    titleText.position.set(this.app.screen.width / 2, this.app.screen.height / 3);
+    this.menuContainer.addChild(titleText);
+  }
+
+  private createStartButton() {
+    const buttonStyle = new PIXI.TextStyle({
+      fill: '#ffffff',
+      fontSize: 42,
+      fontWeight: 'bold',
+      stroke: '#00ffff',
+      strokeThickness: 3,
+    });
+
+    const startText = new PIXI.Text('Start Game', buttonStyle);
+    startText.anchor.set(0.5);
+    startText.position.set(this.app.screen.width / 2, this.app.screen.height / 1.8);
+    startText.interactive = true;
+    // startText.buttonMode = true;
+
+    startText.on('pointerdown', () => {
+      this.destroy();
+      initGame(this.app);
+    });
+
+    this.menuContainer.addChild(startText);
+    this.startText = startText;
+  }
+
+  private startText!: PIXI.Text;
+
+  private createBackgroundParticles() {
+    this.menuContainer.addChildAt(this.bgGraphics, 0);
+
+    for (let i = 0; i < 50; i++) {
+      this.particles.push({
+        x: Math.random() * this.app.screen.width,
+        y: Math.random() * this.app.screen.height,
+        radius: Math.random() * 2 + 1,
+        speed: Math.random() * 0.5 + 0.2,
+      });
+    }
+  }
+
+  private animateParticles() {
+    this.bgGraphics.clear();
+    this.bgGraphics.beginFill(0x00ffff, 0.1);
+
+    for (const p of this.particles) {
       p.y += p.speed;
-      if (p.y > app.screen.height) p.y = 0;
-      bgGraphics.drawCircle(p.x, p.y, p.radius);
+      if (p.y > this.app.screen.height) p.y = 0;
+      this.bgGraphics.drawCircle(p.x, p.y, p.radius);
     }
 
-    bgGraphics.endFill();
-  });
+    this.bgGraphics.endFill();
+  }
+
+  private animateButtonGlow() {
+    this.glow += 0.05;
+    const scale = 1 + Math.sin(this.glow) * 0.05;
+    this.startText.scale.set(scale);
+  }
+
+  private destroy() {
+    this.app.ticker.remove(this.animateParticles.bind(this));
+    this.app.ticker.remove(this.animateButtonGlow.bind(this));
+    this.app.stage.removeChild(this.menuContainer);
+  }
 }
