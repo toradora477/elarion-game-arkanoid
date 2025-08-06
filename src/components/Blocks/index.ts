@@ -29,15 +29,20 @@ class Blocks {
     }
   }
 
-  public checkCollision(ball: Ball, container: Container) {
+  public checkCollision(ball: Ball, container: Container): number {
+    let destroyed = 0;
+
     for (let i = this.blocks.length - 1; i >= 0; i--) {
       const block = this.blocks[i];
       if (ball.x > block.x && ball.x < block.x + block.width && ball.y > block.y && ball.y < block.y + block.height) {
         ball.bounceY();
         container.removeChild(block);
         this.blocks.splice(i, 1);
+        destroyed++;
       }
     }
+
+    return destroyed;
   }
 }
 
