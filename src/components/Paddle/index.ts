@@ -3,36 +3,72 @@ import { PADDLE_WIDTH, PADDLE_HEIGHT } from '../../constants/gameConfig';
 
 export class Paddle extends Graphics {
   vx: number = 0;
-  speed: number = 10;
+  speed: number = 0;
+  maxSpeed: number = 12;
+  acceleration: number = 1;
+  friction: number = 0.9;
+
+  targetX: number | null = null;
+
+  controlMode: 'mouse' | 'keyboard' = 'mouse';
 
   constructor(screen: Rectangle) {
     super();
+
     this.beginFill(0xffffff);
     this.drawRect(0, 0, PADDLE_WIDTH, PADDLE_HEIGHT);
     this.endFill();
 
     this.x = (screen.width - PADDLE_WIDTH) / 2;
     this.y = screen.height - PADDLE_HEIGHT * 2;
+
+    // 👉 Обработка мыши
+    window.addEventListener('mousemove', (e) => {
+      const canvasRect = (e.target as HTMLCanvasElement).getBoundingClientRect();
+      const mouseX = e.clientX - canvasRect.left;
+      this.targetX = mouseX - PADDLE_WIDTH / 2;
+      this.controlMode = 'mouse';
+    });
+
+    // 👉 Обработка клавиш — переключаем режим
+    window.addEventListener('keydown', (e) => {
+      const code = e.code;
+      if (code === 'ArrowLeft' || code === 'ArrowRight' || code === 'KeyA' || code === 'KeyD') {
+        this.controlMode = 'keyboard';
+      }
+    });
   }
 
   update(keys: Record<string, boolean>, screen: Rectangle) {
-    if (keys['ArrowLeft']) {
-      this.vx = -this.speed;
-    } else if (keys['ArrowRight']) {
-      this.vx = this.speed;
-    } else {
-      this.vx = 0;
+    // ======== Управление клавишами ========
+    if (this.controlMode === 'keyboard') {
+      const moveLeft = keys['ArrowLeft'] || keys['KeyA'];
+      const moveRight = keys['ArrowRight'] || keys['KeyD'];
+
+      if (moveLeft) {
+        this.vx -= this.acceleration;
+      } else if (moveRight) {
+        this.vx += this.acceleration;
+      } else {
+        this.vx *= this.friction;
+      }
+
+      this.vx = Math.max(-this.maxSpeed, Math.min(this.vx, this.maxSpeed));
+      this.x += this.vx;
     }
 
-    this.x += this.vx;
+    // ======== Управление мышью ========
+    if (this.controlMode === 'mouse' && this.targetX !== null) {
+      this.x += (this.targetX - this.x) * 0.2;
+    }
 
-    // Ограничение по краям экрана
+    // Границы
     if (this.x < 0) this.x = 0;
     if (this.x + PADDLE_WIDTH > screen.width) {
       this.x = screen.width - PADDLE_WIDTH;
     }
 
-    // Если экран изменился (например, resize), можно адаптировать высоту
+    // Обновление Y
     this.y = screen.height - PADDLE_HEIGHT * 2;
   }
 }

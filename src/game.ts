@@ -5,8 +5,8 @@ import { StatsPanel } from './components/StatsPanel';
 export function initGame(app: Application) {
   const stage = app.stage;
 
-  const gameWidth = app.screen.width * 0.7;
-  const statsWidth = app.screen.width * 0.3;
+  const gameWidth = app.screen.width * 0.85;
+  const statsWidth = app.screen.width * 0.15;
   const screenHeight = app.screen.height;
 
   // 1. Создаём контейнер для игры и задаём маску/границы
