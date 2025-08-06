@@ -3,12 +3,26 @@ const path = require('path');
 
 function createWindow() {
   const win = new BrowserWindow({
-    width: 800,
-    height: 600,
+    fullscreen: true, // запускаем сразу на весь экран
+    frame: false, // убираем рамки и заголовок окна
+    webPreferences: {
+      nodeIntegration: true,
+      contextIsolation: false,
+    },
   });
 
   win.loadURL('http://localhost:5173');
+
+  // Обработчик закрытия окна (если нужен)
+  win.on('closed', () => {
+    // Можно очистить ресурсы
+  });
 }
+
+// Завершаем приложение, когда все окна закрыты
+app.on('window-all-closed', () => {
+  app.quit();
+});
 
 app.whenReady().then(() => {
   createWindow();

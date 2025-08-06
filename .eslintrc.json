@@ -1,0 +1,235 @@
+{
+	"env": {
+		"browser": true,
+		"es2021": true,
+		"commonjs": true
+	},
+	"parser": "@typescript-eslint/parser",
+	"parserOptions": {
+		"ecmaVersion": 2021,
+		"sourceType": "module",
+		"ecmaFeatures": {
+			"jsx": true
+		}
+	},
+	"extends": [
+		"prettier",
+		"airbnb-base",
+		"plugin:@typescript-eslint/recommended",
+		"plugin:react/recommended",
+		"plugin:react-hooks/recommended"
+	],
+	"plugins": [
+		"@typescript-eslint",
+		"react",
+		"prettier",
+		"jsx-a11y",
+		"import",
+		"unused-imports",
+		"regex"
+	],
+	"rules": {
+		"no-var": "warn",
+		"prettier/prettier": [
+			"warn",
+			{
+				"singleQuote": false,
+				"jsxBrackets": false,
+				"jsxBracketSameLine": false,
+				"trailingComma": "all",
+				"semi": true,
+				"tabWidth": 4,
+				"useTabs": true,
+				"endOfLine": "auto"
+			}
+		],
+		"react/display-name": "off",
+		"@typescript-eslint/no-empty-function": "off",
+		"@typescript-eslint/quotes": "off",
+		"@typescript-eslint/no-empty-interface": "off",
+		"@typescript-eslint/no-explicit-any": "off",
+		"@typescript-eslint/comma-dangle": "off",
+		"@typescript-eslint/no-unused-expressions": "off",
+		"@typescript-eslint/object-curly-spacing": "off",
+		"@typescript-eslint/semi": ["error", "always"],
+		"@typescript-eslint/no-namespace": "off",
+		"jsx-a11y/click-events-have-key-events": "off",
+		"jsx-a11y/control-has-associated-label": "off",
+		"import/extensions": "off",
+		"import/no-unresolved": "warn",
+		"import/prefer-default-export": "warn",
+		"import/no-cycle": "off",
+		"import/no-relative-packages": "off",
+		"import/no-extraneous-dependencies": "off",
+		"react/style-prop-object": "warn",
+		"react/jsx-curly-newline": "off",
+		"react/jsx-indent-props": "off",
+		"react/jsx-indent": "off",
+		"react/jsx-wrap-multilines": "off",
+		"react/require-default-props": "warn",
+		"react/function-component-definition": "off",
+		"react/jsx-props-no-spreading": "off",
+		"react/destructuring-assignment": "off",
+		"react/prop-types": "off",
+		"react/jsx-filename-extension": [
+			1,
+			{
+				"extensions": [".tsx", ".jsx"]
+			}
+		],
+		"no-console": [
+			1,
+			{
+				"allow": ["error"]
+			}
+		],
+		"no-param-reassign": "warn",
+		"operator-linebreak": "off",
+		"indent": "off",
+		"no-shadow": "off",
+		"no-mixed-spaces-and-tabs": ["error", "smart-tabs"],
+		"quotes": "off",
+		"semi": ["error", "always"],
+		"comma-dangle": "off",
+		"no-unused-expressions": "off",
+		"no-use-before-define": "off",
+		"linebreak-style": "off",
+		"eqeqeq": "warn",
+		"wrap-iife": "off",
+		"no-underscore-dangle": "off",
+		"implicit-arrow-linebreak": "off",
+		"function-paren-newline": "off",
+		"nonblock-statement-body-position": "off",
+		"curly": "off",
+		"object-curly-newline": "off",
+		"no-async-promise-executor": "off",
+		"max-len": "off",
+		"no-tabs": "off",
+		"no-await-in-loop": "off",
+		"no-plusplus": "off",
+		"camelcase": "warn",
+		"no-confusing-arrow": "off",
+		"no-constructor-return": "off",
+		"no-return-assign": "off",
+		"max-classes-per-file": "off",
+		"unused-imports/no-unused-imports": "warn",
+		"unused-imports/no-unused-vars": "off",
+		"import/order": [
+			"warn",
+			{
+				"groups": [
+					"builtin", // Node "builtin" modules (e.g. fs, path)
+					"internal", // Internal modules (e.g. your own modules)
+					"external", // External modules (e.g. from node_modules)
+					[
+						"parent" // sibling modules
+					],
+					"sibling", // sibling modules
+					"type", // Type imports
+					"object", // Object imports
+					"index" // Index file of the folder
+				],
+				"newlines-between": "always",
+				"alphabetize": {
+					"caseInsensitive": true
+				}
+			}
+		],
+		"import/newline-after-import": "warn",
+		"no-restricted-imports": [
+			"warn",
+			{
+				"paths": [
+					{
+						"name": "uikit",
+						"importNames": ["Row", "Column"],
+						"message": "Don't use Row and Column from 'uikit'!!!. Use import { StyledRow, StyledColumn, StyledGrid }  from '../components/common'"
+					},
+					{
+						"name": "moment",
+						"message": "Do not use 'moment'. Use 'dateFns' from context: const { dateFns } = useAppContext() or import it directly."
+					}
+				],
+				"patterns": [
+					{
+						"group": ["moment/locale/*"],
+						"message": "Do not import moment locales. Use 'dateFns' via useAppContext or import it directly."
+					}
+				]
+			}
+		],
+		"no-restricted-syntax": [
+			"warn",
+			{
+				"selector": "TSTypeReference[typeName.name='FC']",
+				"message": "Usage of 'FC' is forbidden. Use 'React.FC' instead."
+			}
+		],
+		"regex/invalid": [
+			"warn",
+			[
+				{
+					"regex": "\\bFC\\b",
+					"message": "Usage of 'FC' is forbidden. Use 'React.FC' instead."
+				}
+			]
+		]
+	},
+	"settings": {
+		"react": {
+			"version": "detect"
+		},
+		"import/resolver": {
+			"node": {
+				"extensions": [".js", ".jsx", ".ts", ".tsx"]
+			}
+		}
+	},
+	"overrides": [
+		{
+			"files": ["*.jsx", "*.tsx"],
+			"rules": {
+				"regex/invalid": [
+					"warn",
+					[
+						{
+							"regex": "[А-Яа-яЁёіІїЇґҐ]",
+							"message": "Cyrillic characters are forbidden in React components"
+						}
+					]
+				],
+				"no-restricted-syntax": [
+					"warn",
+					{
+						"selector": "TSTypeReference[typeName.name='FC']",
+						"message": "Usage of 'FC' is forbidden. Use 'React.FC' instead."
+					},
+					{
+						"selector": "FunctionDeclaration > BlockStatement > VariableDeclaration[kind='var']",
+						"message": "Usage of 'var' is forbidden inside React components. Use 'const' instead."
+					},
+					{
+						"selector": "ArrowFunctionExpression > BlockStatement > VariableDeclaration[kind='var']",
+						"message": "Usage of 'var' is forbidden inside React components. Use 'const' instead."
+					},
+					{
+						"selector": "ClassMethod > BlockStatement > VariableDeclaration[kind='var']",
+						"message": "Usage of 'var' is forbidden inside React components. Use 'const' instead."
+					}
+				]
+			}
+		},
+		{
+			"files": ["*.js", "*.ts"],
+			"rules": {
+				"no-param-reassign": "off"
+			}
+		},
+		{
+			"files": ["*.js"],
+			"rules": {
+				"unicode-bom": "off"
+			}
+		}
+	]
+}

@@ -1,12 +1,15 @@
 import * as PIXI from 'pixi.js';
-import { initGame } from './game';
+import { initMenu } from './components/Menu';
 
 const app = new PIXI.Application({
-  width: 800,
-  height: 600,
+  resizeTo: window,
   backgroundColor: 0x000000,
 });
 
-document.body.appendChild(app.view as unknown as HTMLCanvasElement);
+document.body.style.margin = '0';
+document.body.style.padding = '0';
+document.body.style.overflow = 'hidden';
 
-initGame(app);
+document.body.appendChild(app.view as HTMLCanvasElement);
+
+initMenu(app);
