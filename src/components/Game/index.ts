@@ -1,8 +1,7 @@
 import { Application, Container, Rectangle } from 'pixi.js';
-import { Blocks, Ball, Paddle } from './components';
-import { StatsPanel } from './components/StatsPanel';
+import { Blocks, Ball, Paddle, StatsPanel } from '..';
 
-export function initGame(app: Application) {
+function initGame(app: Application) {
   const stage = app.stage;
 
   const gameWidth = app.screen.width * 0.85;
@@ -41,3 +40,5 @@ export function initGame(app: Application) {
     statsPanel.updateStats(score, lives);
   });
 }
+
+export default initGame;

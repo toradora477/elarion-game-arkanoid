@@ -1,8 +1,5 @@
-export const GAME_WIDTH = 800;
-export const GAME_HEIGHT = 600;
-
-export const PADDLE_WIDTH = 100;
-export const PADDLE_HEIGHT = 20;
+export const PADDLE_WIDTH = 150;
+export const PADDLE_HEIGHT = 23;
 export const PADDLE_SPEED = 10;
 
 export const BALL_RADIUS = 10;

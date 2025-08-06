@@ -1,5 +1,5 @@
 import { Graphics, Rectangle } from 'pixi.js';
-import { Paddle } from '../Paddle';
+import { Paddle } from '..';
 
 class Ball extends Graphics {
   public vx: number;

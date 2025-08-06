@@ -2,7 +2,7 @@ import { Container, Graphics, Text, TextStyle, Rectangle } from 'pixi.js';
 
 type Side = 'left' | 'right';
 
-export class StatsPanel extends Container {
+class StatsPanel extends Container {
   background: Graphics;
   border: Graphics;
 
@@ -78,3 +78,5 @@ export class StatsPanel extends Container {
     this.highScoreText.text = `High Score: ${highScore}`;
   }
 }
+
+export default StatsPanel;

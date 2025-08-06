@@ -1,7 +1,7 @@
 import * as PIXI from 'pixi.js';
-import { initGame } from '../../game';
+import { Game } from '..';
 
-export class Menu {
+class Menu {
   private app: PIXI.Application;
   private menuContainer: PIXI.Container;
   private bgGraphics: PIXI.Graphics;
@@ -56,7 +56,7 @@ export class Menu {
 
     startText.on('pointerdown', () => {
       this.destroy();
-      initGame(this.app);
+      Game(this.app);
     });
 
     this.menuContainer.addChild(startText);
@@ -103,3 +103,5 @@ export class Menu {
     this.app.stage.removeChild(this.menuContainer);
   }
 }
+
+export default Menu;
