@@ -1,5 +1,5 @@
 import * as PIXI from 'pixi.js';
-import { Menu } from './components';
+import { Menu } from './modules';
 
 const app = new PIXI.Application({
   resizeTo: window,
