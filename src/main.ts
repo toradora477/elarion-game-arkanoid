@@ -1,5 +1,5 @@
 import * as PIXI from 'pixi.js';
-import { initMenu } from './components/Menu';
+import { Menu } from './modules';
 
 const app = new PIXI.Application({
   resizeTo: window,
@@ -12,4 +12,5 @@ document.body.style.overflow = 'hidden';
 
 document.body.appendChild(app.view as HTMLCanvasElement);
 
-initMenu(app);
+// Создаем меню
+new Menu(app);

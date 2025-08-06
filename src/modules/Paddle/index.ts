@@ -1,7 +1,7 @@
 import { Graphics, Rectangle } from 'pixi.js';
 import { PADDLE_WIDTH, PADDLE_HEIGHT } from '../../constants/gameConfig';
 
-export class Paddle extends Graphics {
+class Paddle extends Graphics {
   vx: number = 0;
   speed: number = 0;
   maxSpeed: number = 12;
