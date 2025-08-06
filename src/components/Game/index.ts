@@ -1,44 +1,70 @@
 import { Application, Container, Rectangle } from 'pixi.js';
 import { Blocks, Ball, Paddle, StatsPanel } from '..';
 
-function initGame(app: Application) {
-  const stage = app.stage;
+export class Game {
+  private app: Application;
+  private stage: Container;
+  private gameContainer: Container;
+  private gameScreen: Rectangle;
+  private statsScreen: Rectangle;
+  private paddle: Paddle;
+  private ball: Ball;
+  private blocks: Blocks;
+  private statsPanel: StatsPanel;
+  private keys: Record<string, boolean> = {};
+  private score: number = 0;
+  private lives: number = 3;
 
-  const gameWidth = app.screen.width * 0.85;
-  const statsWidth = app.screen.width * 0.15;
-  const screenHeight = app.screen.height;
+  constructor(app: Application) {
+    this.app = app;
+    this.stage = app.stage;
 
-  // 1. Создаём контейнер для игры и задаём маску/границы
-  const gameContainer = new Container();
-  const gameScreen = new Rectangle(0, 0, gameWidth, screenHeight);
+    const gameWidth = this.app.screen.width * 0.85;
+    const statsWidth = this.app.screen.width * 0.15;
+    const screenHeight = this.app.screen.height;
 
-  const paddle = new Paddle(gameScreen);
-  const ball = new Ball();
-  const blocks = new Blocks(gameScreen);
+    this.gameScreen = new Rectangle(0, 0, gameWidth, screenHeight);
+    this.statsScreen = new Rectangle(gameWidth, 0, statsWidth, screenHeight);
 
-  gameContainer.addChild(paddle, ball, ...blocks.blocks);
-  stage.addChild(gameContainer);
+    this.gameContainer = new Container();
+    this.stage.addChild(this.gameContainer);
 
-  // 2. Панель статистики
-  const statsScreen = new Rectangle(gameWidth, 0, statsWidth, screenHeight);
-  const statsPanel = new StatsPanel(statsScreen, 'right');
-  stage.addChild(statsPanel);
+    this.paddle = new Paddle(this.gameScreen);
+    this.ball = new Ball();
+    this.blocks = new Blocks(this.gameScreen);
 
-  // 3. Обработка клавиш
-  const keys: Record<string, boolean> = {};
-  window.addEventListener('keydown', (e) => (keys[e.code] = true));
-  window.addEventListener('keyup', (e) => (keys[e.code] = false));
+    this.gameContainer.addChild(this.paddle, this.ball, ...this.blocks.blocks);
 
-  let score = 0;
-  let lives = 3;
+    this.statsPanel = new StatsPanel(this.statsScreen, 'right');
+    this.stage.addChild(this.statsPanel);
 
-  app.ticker.add(() => {
-    paddle.update(keys, gameScreen);
-    ball.update(paddle, gameScreen);
-    const destroyed = blocks.checkCollision(ball, gameContainer);
-    score += destroyed;
-    statsPanel.updateStats(score, lives);
-  });
+    this.setupKeyboardControls();
+    this.startGameLoop();
+  }
+
+  private setupKeyboardControls() {
+    window.addEventListener('keydown', (e) => {
+      this.keys[e.code] = true;
+    });
+
+    window.addEventListener('keyup', (e) => {
+      this.keys[e.code] = false;
+    });
+  }
+
+  private startGameLoop() {
+    this.app.ticker.add(this.update.bind(this));
+  }
+
+  private update() {
+    this.paddle.update(this.keys, this.gameScreen);
+    this.ball.update(this.paddle, this.gameScreen);
+
+    const destroyed = this.blocks.checkCollision(this.ball, this.gameContainer);
+    this.score += destroyed;
+
+    this.statsPanel.updateStats(this.score, this.lives);
+  }
 }
 
-export default initGame;
+export default Game;

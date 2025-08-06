@@ -56,7 +56,7 @@ class Menu {
 
     startText.on('pointerdown', () => {
       this.destroy();
-      Game(this.app);
+      new Game(this.app);
     });
 
     this.menuContainer.addChild(startText);
