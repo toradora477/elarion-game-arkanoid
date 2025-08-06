@@ -10,7 +10,7 @@ export class StatsPanel extends Container {
   constructor(screen: Rectangle, side: Side = 'right') {
     super();
 
-    const panelWidth = 200;
+    const panelWidth = screen.width;
     const panelHeight = screen.height;
 
     this.background = new Graphics();
@@ -19,7 +19,7 @@ export class StatsPanel extends Container {
     this.background.endFill();
 
     const x = side === 'right' ? screen.width - panelWidth : 0;
-    this.position.set(x, 0);
+    this.position.set(screen.x, screen.y);
 
     this.addChild(this.background);
 
