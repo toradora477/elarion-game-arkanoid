@@ -1,7 +1,7 @@
 import { Graphics, Rectangle } from 'pixi.js';
 import { Paddle } from '../Paddle';
 
- class Ball extends Graphics {
+class Ball extends Graphics {
   public vx: number;
   public vy: number;
 
@@ -30,11 +30,7 @@ import { Paddle } from '../Paddle';
     }
 
     // Столкновение с платформой
-    if (
-      this.y + 10 >= paddle.y &&
-      this.x >= paddle.x &&
-      this.x <= paddle.x + paddle.width
-    ) {
+    if (this.y + 10 >= paddle.y && this.x >= paddle.x && this.x <= paddle.x + paddle.width) {
       this.vy *= -1;
       this.y = paddle.y - 10;
     }
