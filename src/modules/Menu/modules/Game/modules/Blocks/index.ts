@@ -1,5 +1,5 @@
 import { Graphics, Container, Rectangle } from 'pixi.js';
-import { Ball } from '../../../../..';
+import { Ball } from '..';
 
 class Blocks {
   public blocks: Graphics[] = [];

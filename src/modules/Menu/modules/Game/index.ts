@@ -15,7 +15,7 @@ export class Game {
   private score: number = 0;
   private lives: number = 3;
 
-  constructor(app: Application) {
+  constructor({ app }: { app: Application }) {
     this.app = app;
     this.stage = app.stage;
 
@@ -35,7 +35,7 @@ export class Game {
 
     this.gameContainer.addChild(this.paddle, this.ball, ...this.blocks.blocks);
 
-    this.statsPanel = new StatsPanel(this.statsScreen, 'right');
+    this.statsPanel = new StatsPanel({ screen: this.statsScreen, side: 'right' });
     this.stage.addChild(this.statsPanel);
 
     this.setupKeyboardControls();
@@ -64,6 +64,12 @@ export class Game {
     this.score += destroyed;
 
     this.statsPanel.updateStats(this.score, this.lives);
+  }
+}
+
+declare namespace Game {
+  interface Props {
+    app: Application;
   }
 }
 

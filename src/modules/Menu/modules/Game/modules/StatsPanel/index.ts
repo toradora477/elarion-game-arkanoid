@@ -1,17 +1,15 @@
 import { Container, Rectangle } from 'pixi.js';
 import StatsPanelView from './View';
 
-type Side = 'left' | 'right';
-
 class StatsPanel extends Container {
   view: StatsPanelView;
   private elapsedTime = 0;
   private isRunning = false;
 
-  constructor(screen: Rectangle, side: Side = 'right') {
+  constructor({ screen, side = 'right' }: StatsPanel.Props) {
     super();
 
-    this.view = new StatsPanelView(screen);
+    this.view = new StatsPanelView({ screen });
     this.addChild(this.view); // чтобы view стало дочерним элементом
 
     this.view.startButton.on('pointerdown', () => this.start());
@@ -46,6 +44,15 @@ class StatsPanel extends Container {
     this.view.levelText.text = `Level: ${level}`;
     this.view.highScoreText.text = `High Score: ${highScore}`;
   }
+}
+
+declare namespace StatsPanel {
+  interface Props {
+    screen: Rectangle;
+    side?: Side;
+  }
+
+  type Side = 'left' | 'right';
 }
 
 export default StatsPanel;

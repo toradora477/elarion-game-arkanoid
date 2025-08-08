@@ -1,17 +1,17 @@
-import * as PIXI from 'pixi.js';
+import { Application, Container, Graphics, TextStyle, Text } from 'pixi.js';
 import { Game } from './modules';
 
 class Menu {
-  private app: PIXI.Application;
-  private menuContainer: PIXI.Container;
-  private bgGraphics: PIXI.Graphics;
+  private app: Application;
+  private menuContainer: Container;
+  private bgGraphics: Graphics;
   private particles: { x: number; y: number; radius: number; speed: number }[] = [];
   private glow: number = 0;
 
-  constructor(app: PIXI.Application) {
+  constructor({ app }: Menu.Props) {
     this.app = app;
-    this.menuContainer = new PIXI.Container();
-    this.bgGraphics = new PIXI.Graphics();
+    this.menuContainer = new Container();
+    this.bgGraphics = new Graphics();
 
     this.app.stage.addChild(this.menuContainer);
 
@@ -24,7 +24,7 @@ class Menu {
   }
 
   private createTitle() {
-    const titleStyle = new PIXI.TextStyle({
+    const titleStyle = new TextStyle({
       fill: ['#ffffff', '#00ffff'],
       fontSize: 72,
       fontWeight: 'bold',
@@ -33,14 +33,14 @@ class Menu {
       dropShadowBlur: 8,
     });
 
-    const titleText = new PIXI.Text('ARKANOID', titleStyle);
+    const titleText = new Text('ARKANOID', titleStyle);
     titleText.anchor.set(0.5);
     titleText.position.set(this.app.screen.width / 2, this.app.screen.height / 3);
     this.menuContainer.addChild(titleText);
   }
 
   private createStartButton() {
-    const buttonStyle = new PIXI.TextStyle({
+    const buttonStyle = new TextStyle({
       fill: '#ffffff',
       fontSize: 42,
       fontWeight: 'bold',
@@ -48,7 +48,7 @@ class Menu {
       strokeThickness: 3,
     });
 
-    const startText = new PIXI.Text('Start Game', buttonStyle);
+    const startText = new Text('Start Game', buttonStyle);
     startText.anchor.set(0.5);
     startText.position.set(this.app.screen.width / 2, this.app.screen.height / 1.8);
     startText.interactive = true;
@@ -56,14 +56,14 @@ class Menu {
 
     startText.on('pointerdown', () => {
       this.destroy();
-      new Game(this.app);
+      new Game({ app: this.app });
     });
 
     this.menuContainer.addChild(startText);
     this.startText = startText;
   }
 
-  private startText!: PIXI.Text;
+  private startText!: Text;
 
   private createBackgroundParticles() {
     this.menuContainer.addChildAt(this.bgGraphics, 0);
@@ -101,6 +101,12 @@ class Menu {
     this.app.ticker.remove(this.animateParticles.bind(this));
     this.app.ticker.remove(this.animateButtonGlow.bind(this));
     this.app.stage.removeChild(this.menuContainer);
+  }
+}
+
+declare namespace Menu {
+  interface Props {
+    app: Application;
   }
 }
 

@@ -14,7 +14,7 @@ class StatsPanelView extends Container {
   stopButton: Container;
   resetButton: Container;
 
-  constructor(screen: Rectangle) {
+  constructor({ screen }: StatsPanelView.Props) {
     super();
 
     const panelWidth = screen.width;
@@ -92,6 +92,12 @@ class StatsPanelView extends Container {
     button.interactive = true;
 
     return button;
+  }
+}
+
+declare namespace StatsPanelView {
+  interface Props {
+    screen: Rectangle;
   }
 }
 
