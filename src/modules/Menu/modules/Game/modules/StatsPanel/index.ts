@@ -1,5 +1,5 @@
 import { Container, Rectangle } from 'pixi.js';
-import StatsPanelView from './View';
+import StatsPanelView from './view';
 
 class StatsPanel extends Container {
   view: StatsPanelView;
