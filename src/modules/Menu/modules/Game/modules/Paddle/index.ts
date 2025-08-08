@@ -1,5 +1,6 @@
 import { Graphics, Rectangle } from 'pixi.js';
-import { PADDLE_WIDTH, PADDLE_HEIGHT } from '../../constants/gameConfig';
+import { PADDLE_WIDTH, PADDLE_HEIGHT } from '../../../../../../constants/gameConfig';
+import { Keys } from '../../../../../../constants/keys';
 
 class Paddle extends Graphics {
   vx: number = 0;
@@ -12,7 +13,7 @@ class Paddle extends Graphics {
 
   controlMode: 'mouse' | 'keyboard' = 'mouse';
 
-  constructor(screen: Rectangle) {
+  constructor({ screen }: Paddle.Props) {
     super();
 
     this.beginFill(0xffffff);
@@ -33,7 +34,8 @@ class Paddle extends Graphics {
     // 👉 Обработка клавиш — переключаем режим
     window.addEventListener('keydown', (e) => {
       const code = e.code;
-      if (code === 'ArrowLeft' || code === 'ArrowRight' || code === 'KeyA' || code === 'KeyD') {
+      const KEYBOARD_KEYS = [Keys.ArrowLeft, Keys.ArrowRight, Keys.KeyA, Keys.KeyD];
+      if (KEYBOARD_KEYS.includes(code as Keys)) {
         this.controlMode = 'keyboard';
       }
     });
@@ -42,8 +44,8 @@ class Paddle extends Graphics {
   update(keys: Record<string, boolean>, screen: Rectangle) {
     // ======== Управление клавишами ========
     if (this.controlMode === 'keyboard') {
-      const moveLeft = keys['ArrowLeft'] || keys['KeyA'];
-      const moveRight = keys['ArrowRight'] || keys['KeyD'];
+      const moveLeft = keys[Keys.ArrowLeft] || keys[Keys.KeyA];
+      const moveRight = keys[Keys.ArrowRight] || keys[Keys.KeyD];
 
       if (moveLeft) {
         this.vx -= this.acceleration;
@@ -70,6 +72,12 @@ class Paddle extends Graphics {
 
     // Обновление Y
     this.y = screen.height - PADDLE_HEIGHT * 2;
+  }
+}
+
+declare namespace Paddle {
+  interface Props {
+    screen: Rectangle;
   }
 }
 
