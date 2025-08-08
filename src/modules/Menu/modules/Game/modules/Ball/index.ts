@@ -49,4 +49,8 @@ class Ball extends Graphics {
   }
 }
 
+declare namespace Ball {
+  interface Props {}
+}
+
 export default Ball;

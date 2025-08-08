@@ -12,7 +12,7 @@ class Paddle extends Graphics {
 
   controlMode: 'mouse' | 'keyboard' = 'mouse';
 
-  constructor(screen: Rectangle) {
+  constructor({ screen }: Paddle.Props) {
     super();
 
     this.beginFill(0xffffff);
@@ -70,6 +70,12 @@ class Paddle extends Graphics {
 
     // Обновление Y
     this.y = screen.height - PADDLE_HEIGHT * 2;
+  }
+}
+
+declare namespace Paddle {
+  interface Props {
+    screen: Rectangle;
   }
 }
 

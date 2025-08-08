@@ -29,9 +29,9 @@ export class Game {
     this.gameContainer = new Container();
     this.stage.addChild(this.gameContainer);
 
-    this.paddle = new Paddle(this.gameScreen);
+    this.paddle = new Paddle({ screen: this.gameScreen });
     this.ball = new Ball();
-    this.blocks = new Blocks(this.gameScreen);
+    this.blocks = new Blocks({ screen: this.gameScreen });
 
     this.gameContainer.addChild(this.paddle, this.ball, ...this.blocks.blocks);
 
