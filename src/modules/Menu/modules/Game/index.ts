@@ -1,5 +1,5 @@
 import { Application, Container, Rectangle } from 'pixi.js';
-import { Blocks, Ball, Paddle, StatsPanel } from '..';
+import { Blocks, Ball, Paddle, StatsPanel } from './modules';
 
 export class Game {
   private app: Application;
@@ -15,7 +15,7 @@ export class Game {
   private score: number = 0;
   private lives: number = 3;
 
-  constructor(app: Application) {
+  constructor({ app }: { app: Application }) {
     this.app = app;
     this.stage = app.stage;
 
@@ -29,13 +29,13 @@ export class Game {
     this.gameContainer = new Container();
     this.stage.addChild(this.gameContainer);
 
-    this.paddle = new Paddle(this.gameScreen);
+    this.paddle = new Paddle({ screen: this.gameScreen });
     this.ball = new Ball();
-    this.blocks = new Blocks(this.gameScreen);
+    this.blocks = new Blocks({ screen: this.gameScreen });
 
     this.gameContainer.addChild(this.paddle, this.ball, ...this.blocks.blocks);
 
-    this.statsPanel = new StatsPanel(this.statsScreen, 'right');
+    this.statsPanel = new StatsPanel({ screen: this.statsScreen, side: 'right' });
     this.stage.addChild(this.statsPanel);
 
     this.setupKeyboardControls();
@@ -64,6 +64,12 @@ export class Game {
     this.score += destroyed;
 
     this.statsPanel.updateStats(this.score, this.lives);
+  }
+}
+
+declare namespace Game {
+  interface Props {
+    app: Application;
   }
 }
 

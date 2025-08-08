@@ -4,7 +4,7 @@ import { Ball } from '..';
 class Blocks {
   public blocks: Graphics[] = [];
 
-  constructor(screen: Rectangle) {
+  constructor({ screen }: Blocks.Props) {
     const rows = 5;
 
     // Расчёт параметров в зависимости от ширины экрана
@@ -43,6 +43,12 @@ class Blocks {
     }
 
     return destroyed;
+  }
+}
+
+declare namespace Blocks {
+  interface Props {
+    screen: Rectangle;
   }
 }
 
