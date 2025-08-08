@@ -1,5 +1,5 @@
 import { Application, Container, Rectangle } from 'pixi.js';
-import { Blocks, Ball, Paddle, StatsPanel } from '..';
+import { Blocks, Ball, Paddle, StatsPanel } from './modules';
 
 export class Game {
   private app: Application;

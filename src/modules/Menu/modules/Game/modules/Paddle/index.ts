@@ -1,5 +1,5 @@
 import { Graphics, Rectangle } from 'pixi.js';
-import { PADDLE_WIDTH, PADDLE_HEIGHT } from '../../constants/gameConfig';
+import { PADDLE_WIDTH, PADDLE_HEIGHT } from '../../../../../../constants/gameConfig';
 
 class Paddle extends Graphics {
   vx: number = 0;

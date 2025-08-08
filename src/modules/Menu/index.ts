@@ -1,5 +1,5 @@
 import * as PIXI from 'pixi.js';
-import { Game } from '..';
+import { Game } from './modules';
 
 class Menu {
   private app: PIXI.Application;
