@@ -1,5 +1,5 @@
 import { Application } from 'pixi.js';
-import { Game } from './modules';
+import { Game, Settings } from './modules';
 import MenuView from './view';
 
 class Menu {
@@ -16,11 +16,16 @@ class Menu {
     });
 
     this.menuUI.onSettings(() => {
-      alert('Здесь будут настройки (пока заглушка)');
+      this.destroy();
+      new Settings({
+        app: this.app,
+        onClose: () => {
+          new Menu({ app: this.app });
+        },
+      });
     });
 
     this.menuUI.onExit(() => {
-      // window.location.reload();
       window.close();
     });
   }
@@ -31,7 +36,7 @@ class Menu {
 }
 
 declare namespace Menu {
-  interface Props {
+  export interface Props {
     app: Application;
   }
 }
