@@ -1,0 +1,13 @@
+{
+  "menu_start": "Почати гру",
+  "menu_settings": "Налаштування",
+  "menu_exit": "Вихід",
+  "settings_title": "Налаштування",
+  "settings_volume": "Гучність",
+  "settings_difficulty": "Складність",
+  "difficulty_easy": "Легка",
+  "difficulty_medium": "Середня",
+  "difficulty_hard": "Важка",
+  "settings_language": "Мова",
+  "settings_close": "Закрити"
+}

@@ -1,0 +1,13 @@
+{
+  "menu_start": "Start Game",
+  "menu_settings": "Settings",
+  "menu_exit": "Exit",
+  "settings_title": "Settings",
+  "settings_volume": "Volume",
+  "settings_difficulty": "Difficulty",
+  "difficulty_easy": "Easy",
+  "difficulty_medium": "Medium",
+  "difficulty_hard": "Hard",
+  "settings_language": "Language",
+  "settings_close": "Close"
+}

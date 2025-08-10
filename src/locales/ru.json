@@ -1,0 +1,13 @@
+{
+  "menu_start": "Начать игру",
+  "menu_settings": "Настройки",
+  "menu_exit": "Выход",
+  "settings_title": "Настройки",
+  "settings_volume": "Громкость",
+  "settings_difficulty": "Сложность",
+  "difficulty_easy": "Лёгкая",
+  "difficulty_medium": "Средняя",
+  "difficulty_hard": "Сложная",
+  "settings_language": "Язык",
+  "settings_close": "Закрыть"
+}
