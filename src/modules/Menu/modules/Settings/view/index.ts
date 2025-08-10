@@ -1,5 +1,6 @@
 import { Application, Container, Graphics, Text, TextStyle } from 'pixi.js';
-import { t, getLanguage, setLanguage, Locale } from '../../../../../utils/i18n';
+import { t } from '../../../../../utils';
+import { Locale } from '../../../../../utils/i18n';
 
 class SettingsView {
   private app: Application;
@@ -115,14 +116,14 @@ class SettingsView {
     languages.forEach((lang, i) => {
       const btn = new Text(`[ ${lang.name} ]`, {
         fontSize: 20,
-        fill: lang.code === getLanguage() ? 0xffff00 : 0xffffff,
+        fill: lang.code === t.getLanguage() ? 0xffff00 : 0xffffff,
       });
       btn.x = 100 + i * 150;
       btn.y = 360;
       btn.interactive = true;
       btn.cursor = 'pointer';
       btn.on('pointerdown', () => {
-        setLanguage(lang.code);
+        t.setLanguage(lang.code);
         this.render(); // перерисовываем с новым языком
       });
       this.container.addChild(btn);
