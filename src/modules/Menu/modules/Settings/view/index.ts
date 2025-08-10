@@ -18,8 +18,25 @@ class SettingsView {
     this.render();
   }
 
+  private get translations() {
+    return {
+      title: t('settings.title'),
+      volume: t('settings.volume'),
+      difficulty: t('settings.difficulty'),
+      difficultyLevels: {
+        easy: t('settings.difficultyLevel.easy'),
+        medium: t('settings.difficultyLevel.medium'),
+        hard: t('settings.difficultyLevel.hard'),
+      },
+      language: t('settings.language'),
+      close: t('settings.close'),
+    };
+  }
+
   private render() {
     this.container.removeChildren();
+
+    const tr = this.translations;
 
     // фон
     const bg = new Graphics().beginFill(0x000000, 0.8).drawRect(0, 0, this.app.screen.width, this.app.screen.height).endFill();
@@ -27,7 +44,7 @@ class SettingsView {
 
     // заголовок
     const title = new Text(
-      t('settings.title'),
+      tr.title,
       new TextStyle({
         fontSize: 36,
         fill: 0xffffff,
@@ -38,7 +55,7 @@ class SettingsView {
     this.container.addChild(title);
 
     // громкость
-    const volumeLabel = new Text(`${t('settings.volume')}: ${this.settings.volume}%`, {
+    const volumeLabel = new Text(`${tr.volume}: ${this.settings.volume}%`, {
       fontSize: 20,
       fill: 0xffffff,
     });
@@ -59,7 +76,7 @@ class SettingsView {
         const localX = Math.min(Math.max(moveEvent.data.global.x, 100), 400);
         sliderHandle.x = localX;
         this.settings.volume = Math.round(((localX - 100) / 300) * 100);
-        volumeLabel.text = `${t('settings.volume')}: ${this.settings.volume}%`;
+        volumeLabel.text = `${tr.volume}: ${this.settings.volume}%`;
         this.changeCallback?.(this.settings);
       };
       const onUp = () => {
@@ -72,7 +89,7 @@ class SettingsView {
     this.container.addChild(sliderHandle);
 
     // сложность
-    const difficultyLabel = new Text(t('settings.difficulty'), {
+    const difficultyLabel = new Text(tr.difficulty, {
       fontSize: 20,
       fill: 0xffffff,
     });
@@ -82,7 +99,7 @@ class SettingsView {
 
     const difficulties: SettingsView.SettingsData['difficulty'][] = ['easy', 'medium', 'hard'];
     difficulties.forEach((diff, i) => {
-      const btn = new Text(`[ ${t(`settings.difficultyLevel.${diff}`)} ]`, {
+      const btn = new Text(tr.difficultyLevels[diff], {
         fontSize: 20,
         fill: diff === this.settings.difficulty ? 0xffff00 : 0xffffff,
       });
@@ -93,13 +110,13 @@ class SettingsView {
       btn.on('pointerdown', () => {
         this.settings.difficulty = diff;
         this.changeCallback?.(this.settings);
-        this.render(); // обновляем UI
+        this.render();
       });
       this.container.addChild(btn);
     });
 
     // язык
-    const languageLabel = new Text(t('settings.language'), {
+    const languageLabel = new Text(tr.language, {
       fontSize: 20,
       fill: 0xffffff,
     });
@@ -114,7 +131,7 @@ class SettingsView {
     ];
 
     languages.forEach((lang, i) => {
-      const btn = new Text(`[ ${lang.name} ]`, {
+      const btn = new Text(lang.name, {
         fontSize: 20,
         fill: lang.code === t.getLanguage() ? 0xffff00 : 0xffffff,
       });
@@ -124,19 +141,13 @@ class SettingsView {
       btn.cursor = 'pointer';
       btn.on('pointerdown', () => {
         t.setLanguage(lang.code);
-        this.render(); // перерисовываем с новым языком
+        this.render();
       });
       this.container.addChild(btn);
     });
 
     // кнопка закрыть
-    const closeBtn = new Text(
-      `[ ${t('settings.close')} ]`,
-      new TextStyle({
-        fontSize: 24,
-        fill: 0xff0000,
-      }),
-    );
+    const closeBtn = new Text(tr.close, new TextStyle({ fontSize: 24, fill: 0xff0000 }));
     closeBtn.interactive = true;
     closeBtn.cursor = 'pointer';
     closeBtn.x = this.app.screen.width / 2 - closeBtn.width / 2;
