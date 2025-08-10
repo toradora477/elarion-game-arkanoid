@@ -1,13 +1,19 @@
 {
-  "menu_start": "Почати гру",
-  "menu_settings": "Налаштування",
-  "menu_exit": "Вихід",
-  "settings_title": "Налаштування",
-  "settings_volume": "Гучність",
-  "settings_difficulty": "Складність",
-  "difficulty_easy": "Легка",
-  "difficulty_medium": "Середня",
-  "difficulty_hard": "Важка",
-  "settings_language": "Мова",
-  "settings_close": "Закрити"
+  "menu": {
+    "start": "Почати гру",
+    "settings": "Налаштування",
+    "exit": "Вийти"
+  },
+  "settings": {
+    "title": "Налаштування",
+    "volume": "Гучність",
+    "difficulty": "Рівень складності",
+    "difficultyLevel": {
+      "easy": "Легкий",
+      "medium": "Середній",
+      "hard": "Важкий"
+    },
+    "language": "Мова",
+    "close": "Закрити"
+  }
 }

@@ -27,7 +27,7 @@ class SettingsView {
 
     // заголовок
     const title = new Text(
-      t('settings_title'),
+      t('settings.title'),
       new TextStyle({
         fontSize: 36,
         fill: 0xffffff,
@@ -38,7 +38,7 @@ class SettingsView {
     this.container.addChild(title);
 
     // громкость
-    const volumeLabel = new Text(`${t('settings_volume')}: ${this.settings.volume}%`, {
+    const volumeLabel = new Text(`${t('settings.volume')}: ${this.settings.volume}%`, {
       fontSize: 20,
       fill: 0xffffff,
     });
@@ -59,7 +59,7 @@ class SettingsView {
         const localX = Math.min(Math.max(moveEvent.data.global.x, 100), 400);
         sliderHandle.x = localX;
         this.settings.volume = Math.round(((localX - 100) / 300) * 100);
-        volumeLabel.text = `${t('settings_volume')}: ${this.settings.volume}%`;
+        volumeLabel.text = `${t('settings.volume')}: ${this.settings.volume}%`;
         this.changeCallback?.(this.settings);
       };
       const onUp = () => {
@@ -72,7 +72,7 @@ class SettingsView {
     this.container.addChild(sliderHandle);
 
     // сложность
-    const difficultyLabel = new Text(t('settings_difficulty'), {
+    const difficultyLabel = new Text(t('settings.difficulty'), {
       fontSize: 20,
       fill: 0xffffff,
     });
@@ -82,7 +82,7 @@ class SettingsView {
 
     const difficulties: SettingsView.SettingsData['difficulty'][] = ['easy', 'medium', 'hard'];
     difficulties.forEach((diff, i) => {
-      const btn = new Text(`[ ${t(`difficulty_${diff}`)} ]`, {
+      const btn = new Text(`[ ${t(`settings.difficultyLevel.${diff}`)} ]`, {
         fontSize: 20,
         fill: diff === this.settings.difficulty ? 0xffff00 : 0xffffff,
       });
@@ -99,7 +99,7 @@ class SettingsView {
     });
 
     // язык
-    const languageLabel = new Text(t('settings_language'), {
+    const languageLabel = new Text(t('settings.language'), {
       fontSize: 20,
       fill: 0xffffff,
     });
@@ -131,7 +131,7 @@ class SettingsView {
 
     // кнопка закрыть
     const closeBtn = new Text(
-      `[ ${t('settings_close')} ]`,
+      `[ ${t('settings.close')} ]`,
       new TextStyle({
         fontSize: 24,
         fill: 0xff0000,
