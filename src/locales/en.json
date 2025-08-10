@@ -1,5 +1,6 @@
 {
   "menu": {
+    "title": "ARKANOID",
     "start": "Start Game",
     "settings": "Settings",
     "exit": "Exit"

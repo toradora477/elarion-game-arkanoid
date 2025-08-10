@@ -1,43 +1,40 @@
-// console.group('Console_log_DP0');
-
-// console.log('isFleetIds', process.env.NODE_ENV, process.env);
-
-// console.groupEnd();
-
-// // Проверка ключей (только в dev)
-// if (process.env.NODE_ENV !== 'production') {
-//   const allKeys = new Set<string>();
-//   Object.values(dictionaries).forEach((dict) => {
-//     Object.keys(dict).forEach((k) => allKeys.add(k));
-//   });
-
-//   for (const [locale, dict] of Object.entries(dictionaries)) {
-//     const missing = [...allKeys].filter((k) => !(k in dict));
-//     if (missing.length) {
-//       throw new Error(`В языке "${locale}" отсутствуют ключи: ${missing.join(', ')}`);
-// console.error(`В языке "${locale}" отсутствуют ключи: ${missing.join(', ')}`);
-//     }
-//   }
-// }
-
 import { en, ru, uk } from '../locales';
 
 export type Locale = 'en' | 'ru' | 'uk';
-type Dictionary = Record<string, any>; // меняем на any, чтобы допускать вложенность
+type Dictionary = Record<string, any>;
 
 const dictionaries: Record<Locale, Dictionary> = { en, ru, uk };
 
 let currentLang: Locale = (localStorage.getItem('lang') as Locale) || 'en';
 
 const allKeys = new Set<string>();
+
+function collectKeys(obj: Record<string, any>, prefix = ''): string[] {
+  let keys: string[] = [];
+
+  for (const key in obj) {
+    const path = prefix ? `${prefix}.${key}` : key;
+    if (obj[key] !== null && typeof obj[key] === 'object') {
+      keys = keys.concat(collectKeys(obj[key], path));
+    } else {
+      keys.push(path);
+    }
+  }
+
+  return keys;
+}
+
+// Собираем все ключи из всех языков
 Object.values(dictionaries).forEach((dict) => {
-  Object.keys(dict).forEach((k) => allKeys.add(k));
+  collectKeys(dict).forEach((k) => allKeys.add(k));
 });
 
+// Проверяем для каждого языка, есть ли все ключи
 for (const [locale, dict] of Object.entries(dictionaries)) {
-  const missing = [...allKeys].filter((k) => !(k in dict));
+  const dictKeys = new Set(collectKeys(dict));
+  const missing = [...allKeys].filter((k) => !dictKeys.has(k));
+
   if (missing.length) {
-    // throw new Error(`В языке "${locale}" отсутствуют ключи: ${missing.join(', ')}`);
     console.error(`В языке "${locale}" отсутствуют ключи: ${missing.join(', ')}`);
   }
 }
