@@ -5,68 +5,89 @@ type Dictionary = Record<string, any>;
 
 const dictionaries: Record<Locale, Dictionary> = { en, ru, uk };
 
-let currentLang: Locale = (localStorage.getItem('lang') as Locale) || 'en';
+class Translator {
+  private dictionaries: Record<Locale, Dictionary>;
+  private currentLang: Locale;
+  private allKeys: Set<string>;
 
-const allKeys = new Set<string>();
+  constructor(dictionaries: Record<Locale, Dictionary>, defaultLang?: Locale) {
+    this.dictionaries = dictionaries;
+    this.currentLang = (localStorage.getItem('lang') as Locale) || defaultLang || 'en';
+    this.allKeys = new Set();
 
-function collectKeys(obj: Record<string, any>, prefix = ''): string[] {
-  let keys: string[] = [];
+    this.collectAllKeys();
+    this.checkMissingKeys();
+  }
 
-  for (const key in obj) {
-    const path = prefix ? `${prefix}.${key}` : key;
-    if (obj[key] !== null && typeof obj[key] === 'object') {
-      keys = keys.concat(collectKeys(obj[key], path));
-    } else {
-      keys.push(path);
+  private collectKeys(obj: Dictionary, prefix = ''): string[] {
+    let keys: string[] = [];
+
+    for (const key in obj) {
+      const path = prefix ? `${prefix}.${key}` : key;
+      if (obj[key] !== null && typeof obj[key] === 'object') {
+        keys = keys.concat(this.collectKeys(obj[key], path));
+      } else {
+        keys.push(path);
+      }
+    }
+
+    return keys;
+  }
+
+  private collectAllKeys() {
+    Object.values(this.dictionaries).forEach((dict) => {
+      this.collectKeys(dict).forEach((k) => this.allKeys.add(k));
+    });
+  }
+
+  private checkMissingKeys() {
+    for (const [locale, dict] of Object.entries(this.dictionaries)) {
+      const dictKeys = new Set(this.collectKeys(dict));
+      const missing = [...this.allKeys].filter((k) => !dictKeys.has(k));
+      if (missing.length) {
+        console.error(`В языке "${locale}" отсутствуют ключи: ${missing.join(', ')}`);
+      }
     }
   }
 
-  return keys;
-}
+  public t(key: string): string {
+    const parts = key.split('.');
+    let value: any = this.dictionaries[this.currentLang];
 
-// Собираем все ключи из всех языков
-Object.values(dictionaries).forEach((dict) => {
-  collectKeys(dict).forEach((k) => allKeys.add(k));
-});
+    for (const part of parts) {
+      if (value && typeof value === 'object' && part in value) {
+        value = value[part];
+      } else {
+        return key;
+      }
+    }
 
-// Проверяем для каждого языка, есть ли все ключи
-for (const [locale, dict] of Object.entries(dictionaries)) {
-  const dictKeys = new Set(collectKeys(dict));
-  const missing = [...allKeys].filter((k) => !dictKeys.has(k));
-
-  if (missing.length) {
-    console.error(`В языке "${locale}" отсутствуют ключи: ${missing.join(', ')}`);
+    return typeof value === 'string' ? value : key;
   }
-}
 
-const t = (key: string): string => {
-  const parts = key.split('.');
-  let value: any = dictionaries[currentLang];
-
-  for (const part of parts) {
-    if (value && typeof value === 'object' && part in value) {
-      value = value[part];
-    } else {
-      return key; // ключ не найден — возвращаем как есть
+  public setLanguage(lang: Locale) {
+    if (this.dictionaries[lang]) {
+      this.currentLang = lang;
+      localStorage.setItem('lang', lang);
     }
   }
 
-  return typeof value === 'string' ? value : key;
-};
-
-// Методы
-t.setLanguage = (lang: Locale) => {
-  if (dictionaries[lang]) {
-    currentLang = lang;
-    localStorage.setItem('lang', lang);
-    t.currentLocale = lang;
+  public getLanguage(): Locale {
+    return this.currentLang;
   }
-};
 
-t.getLanguage = (): Locale => currentLang;
+  public get availableLocales(): Locale[] {
+    return Object.keys(this.dictionaries) as Locale[];
+  }
+}
 
-// Свойства
-t.currentLocale = currentLang;
-t.availableLocales = Object.keys(dictionaries) as Locale[];
+const translator = new Translator(dictionaries);
+
+const t = (key: string): string => translator.t(key);
+
+t.setLanguage = (lang: Locale) => translator.setLanguage(lang);
+t.getLanguage = () => translator.getLanguage();
+t.currentLocale = translator.getLanguage();
+t.availableLocales = translator.availableLocales;
 
 export default t;
