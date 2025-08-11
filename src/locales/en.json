@@ -1,0 +1,20 @@
+{
+  "menu": {
+    "title": "ARKANOID",
+    "start": "Start Game",
+    "settings": "Settings",
+    "exit": "Exit"
+  },
+  "settings": {
+    "title": "Settings",
+    "volume": "Volume",
+    "difficulty": "Difficulty",
+    "difficultyLevel": {
+      "easy": "Easy",
+      "medium": "Medium",
+      "hard": "Hard"
+    },
+    "language": "Language",
+    "close": "Close"
+  }
+}
