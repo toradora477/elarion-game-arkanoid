@@ -1,0 +1,20 @@
+{
+  "menu": {
+    "title": "АРКАНОЇД",
+    "start": "Почати гру",
+    "settings": "Налаштування",
+    "exit": "Вийти"
+  },
+  "settings": {
+    "title": "Налаштування",
+    "volume": "Гучність",
+    "difficulty": "Рівень складності",
+    "difficultyLevel": {
+      "easy": "Легкий",
+      "medium": "Середній",
+      "hard": "Важкий"
+    },
+    "language": "Мова",
+    "close": "Закрити"
+  }
+}

@@ -1,4 +1,5 @@
 import { Application, Container, Graphics, TextStyle, Text } from 'pixi.js';
+import { t } from '../../../utils';
 
 class MenuView {
   private app: Application;
@@ -54,7 +55,7 @@ class MenuView {
       dropShadowBlur: 8,
     });
 
-    const titleText = new Text('ARKANOID', titleStyle);
+    const titleText = new Text(t('menu.title'), titleStyle);
     titleText.anchor.set(0.5);
     titleText.position.set(this.app.screen.width / 2, this.app.screen.height / 3);
     this.container.addChild(titleText);
@@ -69,7 +70,7 @@ class MenuView {
       strokeThickness: 3,
     });
 
-    this.startText = new Text('Start Game', style);
+    this.startText = new Text(t('menu.start'), style);
     this.startText.anchor.set(0.5);
     this.startText.position.set(this.app.screen.width / 2, this.app.screen.height / 1.8);
     this.startText.interactive = true;
@@ -91,7 +92,7 @@ class MenuView {
       strokeThickness: 2,
     });
 
-    this.settingsText = new Text('Settings', style);
+    this.settingsText = new Text(t('menu.settings'), style);
     this.settingsText.anchor.set(0.5);
     this.settingsText.position.set(this.app.screen.width / 2, this.app.screen.height / 1.5);
     this.settingsText.interactive = true;
@@ -113,7 +114,7 @@ class MenuView {
       strokeThickness: 2,
     });
 
-    this.exitText = new Text('Exit', style);
+    this.exitText = new Text(t('menu.exit'), style);
     this.exitText.anchor.set(0.5);
     this.exitText.position.set(this.app.screen.width / 2, this.app.screen.height / 1.3);
     this.exitText.interactive = true;

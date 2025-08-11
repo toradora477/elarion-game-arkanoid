@@ -1,0 +1,20 @@
+{
+  "menu": {
+    "title": "АРКАНОИД",
+    "start": "Начать игру",
+    "settings": "Настройки",
+    "exit": "Выход"
+  },
+  "settings": {
+    "title": "Настройки",
+    "volume": "Громкость",
+    "difficulty": "Сложность",
+    "difficultyLevel": {
+      "easy": "Легко",
+      "medium": "Средне",
+      "hard": "Сложно"
+    },
+    "language": "Язык",
+    "close": "Закрыть"
+  }
+}
