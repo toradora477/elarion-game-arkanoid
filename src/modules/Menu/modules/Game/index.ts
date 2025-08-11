@@ -14,10 +14,12 @@ export class Game {
   private keys: Record<string, boolean> = {};
   private score: number = 0;
   private lives: number = 3;
+  private onCloseCallback: () => void;
 
-  constructor({ app }: { app: Application }) {
+  constructor({ app, onClose }: Game.Props) {
     this.app = app;
     this.stage = app.stage;
+    this.onCloseCallback = onClose;
 
     const gameWidth = this.app.screen.width * 0.85;
     const statsWidth = this.app.screen.width * 0.15;
@@ -40,6 +42,11 @@ export class Game {
 
     this.setupKeyboardControls();
     this.startGameLoop();
+
+    //  this.ui.onClose(() => {
+    //    this.destroy();
+    //    this.onCloseCallback(this.settings);
+    //  });
   }
 
   private setupKeyboardControls() {
@@ -70,6 +77,7 @@ export class Game {
 declare namespace Game {
   interface Props {
     app: Application;
+    onClose: () => void;
   }
 }
 

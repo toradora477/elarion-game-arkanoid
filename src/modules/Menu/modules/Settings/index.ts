@@ -5,7 +5,7 @@ class Settings {
   private app: Application;
   private ui: SettingsView;
   private settings: Settings.SettingsData;
-  private onCloseCallback?: (settings: Settings.SettingsData) => void;
+  private onCloseCallback: (settings: Settings.SettingsData) => void;
 
   constructor({ app, onClose }: Settings.Props) {
     this.app = app;
@@ -26,7 +26,7 @@ class Settings {
 
     this.ui.onClose(() => {
       this.destroy();
-      if (this.onCloseCallback) this.onCloseCallback(this.settings);
+      this.onCloseCallback(this.settings);
     });
   }
 
@@ -38,7 +38,7 @@ class Settings {
 declare namespace Settings {
   export interface Props {
     app: Application;
-    onClose?: (settings: SettingsData) => void;
+    onClose: (settings: SettingsData) => void;
   }
 
   export interface SettingsData {

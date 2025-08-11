@@ -12,7 +12,12 @@ class Menu {
 
     this.menuUI.onStart(() => {
       this.destroy();
-      new Game({ app: this.app });
+      new Game({
+        app: this.app,
+        onClose: () => {
+          new Menu({ app: this.app });
+        },
+      });
     });
 
     this.menuUI.onSettings(() => {
