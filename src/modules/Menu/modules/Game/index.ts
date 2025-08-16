@@ -16,6 +16,9 @@ export class Game {
   private lives: number = 3;
   private onCloseCallback: () => void;
 
+  private running: boolean = false;
+  private paused: boolean = false;
+
   constructor({ app, onClose }: Game.Props) {
     this.app = app;
     this.stage = app.stage;
@@ -37,21 +40,32 @@ export class Game {
 
     this.gameContainer.addChild(this.paddle, this.ball, ...this.blocks.blocks);
 
-    this.statsPanel = new StatsPanel({ screen: this.statsScreen, side: 'right' });
+    this.statsPanel = new StatsPanel({
+      screen: this.statsScreen,
+      side: 'right',
+    });
     this.stage.addChild(this.statsPanel);
 
     this.setupKeyboardControls();
     this.startGameLoop();
 
-    //  this.ui.onClose(() => {
-    //    this.destroy();
-    //    this.onCloseCallback(this.settings);
-    //  });
+    // В начале шар прикреплён
+    this.ball.attachToPaddle(this.paddle);
+
+    // Кнопки панели
+    this.statsPanel.view.startButton.on('pointerdown', () => this.start());
+    this.statsPanel.view.stopButton.on('pointerdown', () => this.pause());
+    this.statsPanel.view.resetButton.on('pointerdown', () => this.reset());
   }
 
   private setupKeyboardControls() {
     window.addEventListener('keydown', (e) => {
       this.keys[e.code] = true;
+
+      // Можно запускать шар пробелом
+      if (e.code === 'Space' && !this.running) {
+        this.start();
+      }
     });
 
     window.addEventListener('keyup', (e) => {
@@ -63,9 +77,43 @@ export class Game {
     this.app.ticker.add(this.update.bind(this));
   }
 
+  private start() {
+    if (!this.running) {
+      this.running = true;
+      this.ball.launch();
+    } else if (this.paused) {
+      this.paused = false;
+    }
+  }
+
+  private pause() {
+    this.paused = true;
+  }
+
+  private reset() {
+    this.score = 0;
+    this.lives = 3;
+    this.running = false;
+    this.paused = false;
+    this.ball.attachToPaddle(this.paddle);
+  }
+
   private update() {
+    if (this.paused) return;
+
     this.paddle.update(this.keys, this.gameScreen);
-    this.ball.update(this.paddle, this.gameScreen);
+    const result = this.ball.update(this.paddle, this.gameScreen);
+
+    if (result === 'missed') {
+      this.lives--;
+      if (this.lives > 0) {
+        this.running = false;
+        this.ball.attachToPaddle(this.paddle);
+      } else {
+        console.log('Game Over');
+        this.reset();
+      }
+    }
 
     const destroyed = this.blocks.checkCollision(this.ball, this.gameContainer);
     this.score += destroyed;
