@@ -1,6 +1,7 @@
 import { Application, Container, Rectangle } from 'pixi.js';
 import { Blocks, Ball, Paddle } from './entities';
 import { StatsPanel } from './modules';
+import { levels } from './levels';
 
 export class Game {
   private app: Application;
@@ -16,6 +17,7 @@ export class Game {
   private score: number = 0;
   private lives: number = 3;
   private onCloseCallback: () => void;
+  private levelIndex: number = 0;
 
   private running: boolean = false;
   private paused: boolean = false;
@@ -38,6 +40,7 @@ export class Game {
     this.paddle = new Paddle({ screen: this.gameScreen });
     this.ball = new Ball();
     this.blocks = new Blocks({ screen: this.gameScreen });
+    this.blocks.loadLevel(levels[this.levelIndex], this.gameContainer);
 
     this.gameContainer.addChild(this.paddle, this.ball, ...this.blocks.blocks);
 
@@ -102,6 +105,9 @@ export class Game {
 
     this.statsPanel.reset();
     this.statsPanel.updateStats(this.score, this.lives);
+
+    this.levelIndex = 0;
+    this.blocks.loadLevel(levels[this.levelIndex], this.gameContainer);
   }
 
   private update(delta: number) {
@@ -122,6 +128,19 @@ export class Game {
         this.ball.attachToPaddle(this.paddle);
       } else {
         console.log('Game Over');
+        this.reset();
+      }
+    }
+
+    if (this.blocks.blocks.length === 0) {
+      this.levelIndex++;
+      if (this.levelIndex < levels.length) {
+        this.blocks.loadLevel(levels[this.levelIndex], this.gameContainer);
+        this.running = false;
+        this.ball.attachToPaddle(this.paddle);
+        this.statsPanel.stop();
+      } else {
+        console.log('You Win!');
         this.reset();
       }
     }

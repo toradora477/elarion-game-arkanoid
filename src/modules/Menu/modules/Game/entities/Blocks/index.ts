@@ -1,23 +1,34 @@
 import { Graphics, Container, Rectangle } from 'pixi.js';
 import { Ball } from '..';
+import { LevelScheme } from '../../levels';
 
 class Blocks {
   public blocks: Graphics[] = [];
+  private screen: Rectangle;
 
   constructor({ screen }: Blocks.Props) {
-    const rows = 5;
+    this.screen = screen;
+  }
 
-    // Расчёт параметров в зависимости от ширины экрана
+  public loadLevel(level: LevelScheme, container: Container) {
+    // очищаем старые блоки
+    this.blocks.forEach((b) => container.removeChild(b));
+    this.blocks = [];
+
+    const rows = level.length;
+    const cols = level[0].length;
+
     const padding = 10;
-    const cols = 12; // можно сделать динамическим, но фиксированное число проще контролировать
     const totalPadding = padding * (cols - 1);
-    const blockWidth = (screen.width - totalPadding - 2 * padding) / cols;
+    const blockWidth = (this.screen.width - totalPadding - 2 * padding) / cols;
     const blockHeight = 25;
 
     for (let row = 0; row < rows; row++) {
       for (let col = 0; col < cols; col++) {
+        if (level[row][col] === 0) continue; // пропускаем пустое место
+
         const block = new Graphics();
-        block.beginFill(0x00ff00);
+        block.beginFill(0x00ff00); // цвет можно сделать зависимым от level[row][col]
         block.drawRect(0, 0, blockWidth, blockHeight);
         block.endFill();
 
@@ -25,6 +36,7 @@ class Blocks {
         block.y = 50 + row * (blockHeight + padding);
 
         this.blocks.push(block);
+        container.addChild(block);
       }
     }
   }
@@ -47,7 +59,7 @@ class Blocks {
 }
 
 declare namespace Blocks {
-  interface Props {
+  export interface Props {
     screen: Rectangle;
   }
 }
