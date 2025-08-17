@@ -1,5 +1,6 @@
 import { Application, Container, Rectangle } from 'pixi.js';
-import { Blocks, Ball, Paddle, StatsPanel } from './modules';
+import { Blocks, Ball, Paddle } from './entities';
+import { StatsPanel } from './modules';
 
 export class Game {
   private app: Application;
@@ -52,7 +53,7 @@ export class Game {
     // В начале шар прикреплён
     this.ball.attachToPaddle(this.paddle);
 
-    // Кнопки панели
+    // Пробрасываем управление кнопками
     this.statsPanel.view.startButton.on('pointerdown', () => this.start());
     this.statsPanel.view.stopButton.on('pointerdown', () => this.pause());
     this.statsPanel.view.resetButton.on('pointerdown', () => this.reset());
@@ -62,7 +63,6 @@ export class Game {
     window.addEventListener('keydown', (e) => {
       this.keys[e.code] = true;
 
-      // Можно запускать шар пробелом
       if (e.code === 'Space' && !this.running) {
         this.start();
       }
@@ -80,14 +80,17 @@ export class Game {
   private start() {
     if (!this.running) {
       this.running = true;
+      this.statsPanel.start();
       this.ball.launch();
     } else if (this.paused) {
       this.paused = false;
+      this.statsPanel.start();
     }
   }
 
   private pause() {
     this.paused = true;
+    this.statsPanel.stop();
   }
 
   private reset() {
@@ -96,10 +99,17 @@ export class Game {
     this.running = false;
     this.paused = false;
     this.ball.attachToPaddle(this.paddle);
+
+    this.statsPanel.reset();
+    this.statsPanel.updateStats(this.score, this.lives);
   }
 
-  private update() {
+  private update(delta: number) {
     if (this.paused) return;
+
+    if (this.running) {
+      this.statsPanel.update(delta);
+    }
 
     this.paddle.update(this.keys, this.gameScreen);
     const result = this.ball.update(this.paddle, this.gameScreen);
@@ -108,6 +118,7 @@ export class Game {
       this.lives--;
       if (this.lives > 0) {
         this.running = false;
+        this.statsPanel.stop();
         this.ball.attachToPaddle(this.paddle);
       } else {
         console.log('Game Over');
