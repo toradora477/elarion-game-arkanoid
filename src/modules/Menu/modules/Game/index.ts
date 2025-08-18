@@ -1,5 +1,7 @@
 import { Application, Container, Rectangle } from 'pixi.js';
-import { Blocks, Ball, Paddle, StatsPanel } from './modules';
+import { Blocks, Ball, Paddle } from './entities';
+import { StatsPanel } from './modules';
+import { levels } from './levels';
 
 export class Game {
   private app: Application;
@@ -15,6 +17,10 @@ export class Game {
   private score: number = 0;
   private lives: number = 3;
   private onCloseCallback: () => void;
+  private levelIndex: number = 0;
+
+  private running: boolean = false;
+  private paused: boolean = false;
 
   constructor({ app, onClose }: Game.Props) {
     this.app = app;
@@ -34,24 +40,35 @@ export class Game {
     this.paddle = new Paddle({ screen: this.gameScreen });
     this.ball = new Ball();
     this.blocks = new Blocks({ screen: this.gameScreen });
+    this.blocks.loadLevel(levels[this.levelIndex], this.gameContainer);
 
     this.gameContainer.addChild(this.paddle, this.ball, ...this.blocks.blocks);
 
-    this.statsPanel = new StatsPanel({ screen: this.statsScreen, side: 'right' });
+    this.statsPanel = new StatsPanel({
+      screen: this.statsScreen,
+      side: 'right',
+    });
     this.stage.addChild(this.statsPanel);
 
     this.setupKeyboardControls();
     this.startGameLoop();
 
-    //  this.ui.onClose(() => {
-    //    this.destroy();
-    //    this.onCloseCallback(this.settings);
-    //  });
+    // В начале шар прикреплён
+    this.ball.attachToPaddle(this.paddle);
+
+    // Пробрасываем управление кнопками
+    this.statsPanel.view.startButton.on('pointerdown', () => this.start());
+    this.statsPanel.view.stopButton.on('pointerdown', () => this.pause());
+    this.statsPanel.view.resetButton.on('pointerdown', () => this.reset());
   }
 
   private setupKeyboardControls() {
     window.addEventListener('keydown', (e) => {
       this.keys[e.code] = true;
+
+      if (e.code === 'Space' && !this.running) {
+        this.start();
+      }
     });
 
     window.addEventListener('keyup', (e) => {
@@ -63,9 +80,70 @@ export class Game {
     this.app.ticker.add(this.update.bind(this));
   }
 
-  private update() {
+  private start() {
+    if (!this.running) {
+      this.running = true;
+      this.statsPanel.start();
+      this.ball.launch();
+    } else if (this.paused) {
+      this.paused = false;
+      this.statsPanel.start();
+    }
+  }
+
+  private pause() {
+    this.paused = true;
+    this.statsPanel.stop();
+  }
+
+  private reset() {
+    this.score = 0;
+    this.lives = 3;
+    this.running = false;
+    this.paused = false;
+    this.ball.attachToPaddle(this.paddle);
+
+    this.statsPanel.reset();
+    this.statsPanel.updateStats(this.score, this.lives);
+
+    this.levelIndex = 0;
+    this.blocks.loadLevel(levels[this.levelIndex], this.gameContainer);
+  }
+
+  private update(delta: number) {
+    if (this.paused) return;
+
+    if (this.running) {
+      this.statsPanel.update(delta);
+    }
+
     this.paddle.update(this.keys, this.gameScreen);
-    this.ball.update(this.paddle, this.gameScreen);
+    const result = this.ball.update(this.paddle, this.gameScreen);
+
+    if (result === 'missed') {
+      this.lives--;
+      if (this.lives > 0) {
+        this.running = false;
+        this.statsPanel.stop();
+        this.ball.attachToPaddle(this.paddle);
+      } else {
+        console.log('Game Over');
+        this.reset();
+      }
+    }
+
+    if (this.blocks.blocks.length === 0) {
+      this.levelIndex++;
+      if (this.levelIndex < levels.length) {
+        this.blocks.loadLevel(levels[this.levelIndex], this.gameContainer);
+        this.running = false;
+        this.ball.attachToPaddle(this.paddle);
+        this.statsPanel.stop();
+      } else {
+        console.log('You Win!');
+        this.reset();
+      }
+    }
 
     const destroyed = this.blocks.checkCollision(this.ball, this.gameContainer);
     this.score += destroyed;
