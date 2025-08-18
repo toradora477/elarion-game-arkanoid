@@ -10,8 +10,9 @@ class StatsPanel extends Container {
     super();
 
     this.view = new StatsPanelView({ screen });
-    this.addChild(this.view); // чтобы view стало дочерним элементом
+    this.addChild(this.view);
 
+    // Кнопки (но теперь логика по сути в Game)
     this.view.startButton.on('pointerdown', () => this.start());
     this.view.stopButton.on('pointerdown', () => this.stop());
     this.view.resetButton.on('pointerdown', () => this.reset());
@@ -33,7 +34,7 @@ class StatsPanel extends Container {
 
   update(delta: number) {
     if (this.isRunning) {
-      this.elapsedTime += delta / 60;
+      this.elapsedTime += delta / 60; // PIXI delta ≈ кадры, делим на 60 для секунд
       this.view.timeText.text = `Time: ${this.elapsedTime.toFixed(1)}s`;
     }
   }
