@@ -1,6 +1,6 @@
-import { Graphics, Container, Rectangle } from 'pixi.js';
-import { Ball } from '..';
-import { LevelScheme } from '../../levels';
+import { Graphics, Container, Rectangle } from "pixi.js";
+import { Ball } from "..";
+import { LevelScheme, BlockType } from "../../levels";
 
 class Blocks {
   public blocks: Graphics[] = [];
@@ -15,8 +15,9 @@ class Blocks {
     this.blocks.forEach((b) => container.removeChild(b));
     this.blocks = [];
 
-    const rows = level.length;
-    const cols = level[0].length;
+    const layout = level.layout;
+    const rows = layout.length;
+    const cols = layout[0].length;
 
     const padding = 10;
     const totalPadding = padding * (cols - 1);
@@ -25,15 +26,35 @@ class Blocks {
 
     for (let row = 0; row < rows; row++) {
       for (let col = 0; col < cols; col++) {
-        if (level[row][col] === 0) continue; // пропускаем пустое место
+        const type = layout[row][col];
+        if (type === BlockType.Empty) continue; // пропускаем пустое место
 
         const block = new Graphics();
-        block.beginFill(0x00ff00); // цвет можно сделать зависимым от level[row][col]
+
+        switch (type) {
+          case BlockType.Normal:
+            block.beginFill(0x00ff00);
+            break;
+          case BlockType.Strong:
+            block.beginFill(0xffa500);
+            break;
+          case BlockType.Unbreakable:
+            block.beginFill(0x808080);
+            break;
+          case BlockType.Bonus:
+            block.beginFill(0x0000ff);
+            break;
+        }
+
         block.drawRect(0, 0, blockWidth, blockHeight);
         block.endFill();
 
         block.x = padding + col * (blockWidth + padding);
         block.y = 50 + row * (blockHeight + padding);
+
+        // сохраняем в объект (можно расширить в будущем)
+        (block as any).blockType = type;
+        (block as any).hp = type === BlockType.Strong ? 2 : 1; // у "Strong" два удара
 
         this.blocks.push(block);
         container.addChild(block);
@@ -46,11 +67,25 @@ class Blocks {
 
     for (let i = this.blocks.length - 1; i >= 0; i--) {
       const block = this.blocks[i];
-      if (ball.x > block.x && ball.x < block.x + block.width && ball.y > block.y && ball.y < block.y + block.height) {
+
+      if (
+        ball.x > block.x &&
+        ball.x < block.x + block.width &&
+        ball.y > block.y &&
+        ball.y < block.y + block.height
+      ) {
         ball.bounceY();
-        container.removeChild(block);
-        this.blocks.splice(i, 1);
-        destroyed++;
+
+        // если блок разрушаемый
+        if ((block as any).blockType !== BlockType.Unbreakable) {
+          (block as any).hp--;
+
+          if ((block as any).hp <= 0) {
+            container.removeChild(block);
+            this.blocks.splice(i, 1);
+            destroyed++;
+          }
+        }
       }
     }
 
