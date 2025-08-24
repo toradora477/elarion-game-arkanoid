@@ -215,9 +215,10 @@ const gray: Colors.Palette = {
   name: 'gray',
 };
 
-function hexToPixi(hex: string): number {
-  return parseInt(hex.replace('#', '0x'), 16);
-}
+const hexToPixi = (hex: string): number => {
+  const normalized = hex.startsWith('#') ? hex.replace('#', '0x') : `0x${hex}`;
+  return parseInt(normalized, 16);
+};
 
 const COLORS = {
   PALETTES: {
