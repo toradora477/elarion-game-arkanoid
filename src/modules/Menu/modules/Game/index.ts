@@ -1,7 +1,7 @@
 import { Application, Container, Rectangle } from 'pixi.js';
 import { Blocks, Ball, Paddle } from './entities';
 import { StatsPanel } from './modules';
-import { levels } from './levels';
+import { levels } from '../../../../levels';
 
 export class Game {
   private app: Application;

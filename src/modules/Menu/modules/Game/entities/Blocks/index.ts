@@ -1,6 +1,6 @@
 import { Graphics, Container, Rectangle } from "pixi.js";
 import { Ball } from "..";
-import { LevelScheme, BlockType } from "../../levels";
+import { LevelScheme, BlockType } from "../../../../../../levels";
 
 class Blocks {
   public blocks: Graphics[] = [];
