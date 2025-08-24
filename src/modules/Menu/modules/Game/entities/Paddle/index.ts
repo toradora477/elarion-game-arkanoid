@@ -1,6 +1,5 @@
 import { Graphics, Rectangle } from 'pixi.js';
-import { PADDLE_WIDTH, PADDLE_HEIGHT } from '../../../../../../constants/gameConfig';
-import { Keys } from '../../../../../../constants/keys';
+import { KEYS, GAME_CONFIG } from '../../../../../../constants';
 
 class Paddle extends Graphics {
   vx: number = 0;
@@ -17,25 +16,25 @@ class Paddle extends Graphics {
     super();
 
     this.beginFill(0xffffff);
-    this.drawRect(0, 0, PADDLE_WIDTH, PADDLE_HEIGHT);
+    this.drawRect(0, 0, GAME_CONFIG.PADDLE.WIDTH, GAME_CONFIG.PADDLE.HEIGHT);
     this.endFill();
 
-    this.x = (screen.width - PADDLE_WIDTH) / 2;
-    this.y = screen.height - PADDLE_HEIGHT * 2;
+    this.x = (screen.width - GAME_CONFIG.PADDLE.WIDTH) / 2;
+    this.y = screen.height - GAME_CONFIG.PADDLE.HEIGHT * 2;
 
     // 👉 Обработка мыши
     window.addEventListener('mousemove', (e) => {
       const canvasRect = (e.target as HTMLCanvasElement).getBoundingClientRect();
       const mouseX = e.clientX - canvasRect.left;
-      this.targetX = mouseX - PADDLE_WIDTH / 2;
+      this.targetX = mouseX - GAME_CONFIG.PADDLE.WIDTH / 2;
       this.controlMode = 'mouse';
     });
 
     // 👉 Обработка клавиш — переключаем режим
     window.addEventListener('keydown', (e) => {
       const code = e.code;
-      const KEYBOARD_KEYS = [Keys.ArrowLeft, Keys.ArrowRight, Keys.KeyA, Keys.KeyD];
-      if (KEYBOARD_KEYS.includes(code as Keys)) {
+      const KEYBOARD_KEYS = [KEYS.ARROW_LEFT, KEYS.ARROW_RIGHT, KEYS.KEY_A, KEYS.KEY_D];
+      if (KEYBOARD_KEYS.includes(code as KEYS)) {
         this.controlMode = 'keyboard';
       }
     });
@@ -44,8 +43,8 @@ class Paddle extends Graphics {
   update(keys: Record<string, boolean>, screen: Rectangle) {
     // ======== Управление клавишами ========
     if (this.controlMode === 'keyboard') {
-      const moveLeft = keys[Keys.ArrowLeft] || keys[Keys.KeyA];
-      const moveRight = keys[Keys.ArrowRight] || keys[Keys.KeyD];
+      const moveLeft = keys[KEYS.ARROW_LEFT] || keys[KEYS.KEY_A];
+      const moveRight = keys[KEYS.ARROW_RIGHT] || keys[KEYS.KEY_D];
 
       if (moveLeft) {
         this.vx -= this.acceleration;
@@ -66,12 +65,12 @@ class Paddle extends Graphics {
 
     // Границы
     if (this.x < 0) this.x = 0;
-    if (this.x + PADDLE_WIDTH > screen.width) {
-      this.x = screen.width - PADDLE_WIDTH;
+    if (this.x + GAME_CONFIG.PADDLE.WIDTH > screen.width) {
+      this.x = screen.width - GAME_CONFIG.PADDLE.WIDTH;
     }
 
     // Обновление Y
-    this.y = screen.height - PADDLE_HEIGHT * 2;
+    this.y = screen.height - GAME_CONFIG.PADDLE.HEIGHT * 2;
   }
 }
 

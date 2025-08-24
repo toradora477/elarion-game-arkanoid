@@ -1,8 +1,8 @@
-enum Keys {
-  ArrowLeft = 'ArrowLeft',
-  ArrowRight = 'ArrowRight',
-  KeyA = 'KeyA',
-  KeyD = 'KeyD',
+export enum KEYS {
+  ARROW_LEFT = 'ArrowLeft',
+  ARROW_RIGHT = 'ArrowRight',
+  KEY_A = 'KeyA',
+  KEY_D = 'KeyD',
 }
 
-export { Keys };
+export default KEYS;
