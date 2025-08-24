@@ -58,11 +58,18 @@ class Translator {
       if (value && typeof value === 'object' && part in value) {
         value = value[part];
       } else {
+        console.error(`Отсутствует ключ: ${key}`);
         return key;
       }
     }
 
-    return typeof value === 'string' ? value : key;
+    const isValueString = typeof value === 'string';
+    if (isValueString) {
+      return value;
+    }
+
+    console.error(`Отсутствует ключ: ${key}`);
+    return key;
   }
 
   public setLanguage(lang: Locale) {

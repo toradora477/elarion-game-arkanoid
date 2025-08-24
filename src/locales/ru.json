@@ -16,5 +16,19 @@
     },
     "language": "Язык",
     "close": "Закрыть"
+  },
+  "statsPanel": {
+    "time": "Время",
+    "title": "СТАТИСТИКА",
+    "score": "Счёт",
+    "lives": "Жизни",
+    "level": "Уровень",
+    "highScore": "Рекорд",
+    "buttons": {
+      "start": "Старт",
+      "stop": "Стоп",
+      "reset": "Сброс",
+      "back": "Меню"
+    }
   }
 }

@@ -1,7 +1,7 @@
 const { app, BrowserWindow } = require('electron');
 const path = require('path');
 
-function createWindow() {
+const createWindow = () => {
   const win = new BrowserWindow({
     fullscreen: true, // запускаем сразу на весь экран
     frame: false, // убираем рамки и заголовок окна
@@ -17,7 +17,7 @@ function createWindow() {
   win.on('closed', () => {
     // Можно очистить ресурсы
   });
-}
+};
 
 // Завершаем приложение, когда все окна закрыты
 app.on('window-all-closed', () => {
