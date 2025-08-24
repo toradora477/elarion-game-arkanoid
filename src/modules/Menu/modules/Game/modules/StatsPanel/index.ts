@@ -18,6 +18,7 @@ class StatsPanel extends Container {
     this.view.startButton.on('pointerdown', () => this.start());
     this.view.stopButton.on('pointerdown', () => this.stop());
     this.view.resetButton.on('pointerdown', () => this.reset());
+    this.view.backButton.on('pointerdown', () => this.back());
   }
 
   start() {
@@ -32,6 +33,10 @@ class StatsPanel extends Container {
     this.isRunning = false;
     this.elapsedTime = 0;
     this.view.timeText.text = `${t('statsPanel.time')}: 0s`;
+  }
+
+  back() {
+    this.isRunning = false;
   }
 
   update(delta: number) {

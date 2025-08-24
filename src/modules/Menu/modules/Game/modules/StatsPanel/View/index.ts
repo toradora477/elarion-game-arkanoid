@@ -1,6 +1,7 @@
 import { Container, Graphics, Text, TextStyle, Rectangle } from 'pixi.js';
 
 import { t } from '../../../../../../../utils';
+import { COLORS } from '../../../../../../../constants';
 
 class StatsPanelView extends Container {
   background: Graphics;
@@ -15,6 +16,7 @@ class StatsPanelView extends Container {
   startButton: Container;
   stopButton: Container;
   resetButton: Container;
+  backButton: Container;
 
   constructor({ screen }: StatsPanelView.Props) {
     super();
@@ -66,12 +68,13 @@ class StatsPanelView extends Container {
     });
 
     // Кнопки
-    const buttonY = panelHeight - 140;
-    this.startButton = this.createButton(t('statsPanel.buttons.start'), 0x00aa00, panelWidth / 2, buttonY);
-    this.stopButton = this.createButton(t('statsPanel.buttons.stop'), 0xaa0000, panelWidth / 2, buttonY + 50);
-    this.resetButton = this.createButton(t('statsPanel.buttons.reset'), 0x0000aa, panelWidth / 2, buttonY + 100);
+    const buttonY = panelHeight - 190;
+    this.startButton = this.createButton(t('statsPanel.buttons.start'), COLORS.BUTTONS.GREEN, panelWidth / 2, buttonY); // зелёная
+    this.stopButton = this.createButton(t('statsPanel.buttons.stop'), COLORS.BUTTONS.RED, panelWidth / 2, buttonY + 50); // красная
+    this.resetButton = this.createButton(t('statsPanel.buttons.reset'), COLORS.BUTTONS.BLUE, panelWidth / 2, buttonY + 100); // синяя
+    this.backButton = this.createButton(t('statsPanel.buttons.back'), COLORS.BUTTONS.ORANGE, panelWidth / 2, buttonY + 150); // оранжевая
 
-    this.addChild(this.startButton, this.stopButton, this.resetButton);
+    this.addChild(this.startButton, this.stopButton, this.resetButton, this.backButton);
   }
 
   private createButton(labelText: string, color: number, x: number, y: number): Container {
@@ -85,6 +88,9 @@ class StatsPanelView extends Container {
         fill: '#ffffff',
         fontSize: 20,
         fontWeight: 'bold',
+        stroke: '#000000', // цвет обводки (чёрный)
+        strokeThickness: 1, // толщина контура
+        lineJoin: 'round', // сглаженные углы у обводки
       }),
     );
     label.anchor.set(0.5);
