@@ -1,6 +1,6 @@
 import { Graphics, Rectangle } from 'pixi.js';
 import { PADDLE_WIDTH, PADDLE_HEIGHT } from '../../../../../../constants/gameConfig';
-import { Keys } from '../../../../../../constants/keys';
+import { KEYS } from '../../../../../../constants';
 
 class Paddle extends Graphics {
   vx: number = 0;
@@ -34,8 +34,8 @@ class Paddle extends Graphics {
     // 👉 Обработка клавиш — переключаем режим
     window.addEventListener('keydown', (e) => {
       const code = e.code;
-      const KEYBOARD_KEYS = [Keys.ArrowLeft, Keys.ArrowRight, Keys.KeyA, Keys.KeyD];
-      if (KEYBOARD_KEYS.includes(code as Keys)) {
+      const KEYBOARD_KEYS = [KEYS.ARROW_LEFT, KEYS.ARROW_RIGHT, KEYS.KEY_A, KEYS.KEY_D];
+      if (KEYBOARD_KEYS.includes(code as KEYS)) {
         this.controlMode = 'keyboard';
       }
     });
@@ -44,8 +44,8 @@ class Paddle extends Graphics {
   update(keys: Record<string, boolean>, screen: Rectangle) {
     // ======== Управление клавишами ========
     if (this.controlMode === 'keyboard') {
-      const moveLeft = keys[Keys.ArrowLeft] || keys[Keys.KeyA];
-      const moveRight = keys[Keys.ArrowRight] || keys[Keys.KeyD];
+      const moveLeft = keys[KEYS.ARROW_LEFT] || keys[KEYS.KEY_A];
+      const moveRight = keys[KEYS.ARROW_RIGHT] || keys[KEYS.KEY_D];
 
       if (moveLeft) {
         this.vx -= this.acceleration;
