@@ -1,88 +1,10 @@
-// export type LevelScheme = number[][];
+import { BlockType, LevelScheme } from './interface';
 
-// export const levels: LevelScheme[] = [
-//   // Уровень 1
-//   [
-//     [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
-//     [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
-//   ],
+import level1 from './level1';
+import level2 from './level2';
+import level3 from './level3';
 
-//   // Уровень 2
-//   [
-//     [1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0],
-//     [0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1],
-//     [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
-//   ],
+const levels: LevelScheme[] = [level1, level2, level3];
 
-//   // Уровень 3
-//   [
-//     [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
-//     [0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0],
-//     [0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0],
-//     [0, 0, 0, 1, 1, 1, 1, 1, 1, 0, 0, 0],
-//   ],
-// ];
-
-
-// Тип блока
-export enum BlockType {
-  Empty = 0,
-  Normal = 1,
-  Strong = 2,
-  Unbreakable = 3,
-  Bonus = 4,
-}
-
-// Схема уровня
-export interface LevelScheme {
-  id: number;
-  name: string;
-  layout: BlockType[][];
-  settings?: {
-    ballSpeed?: number;
-    paddleWidth?: number;
-    lives?: number;
-  };
-}
-
-export const levels: LevelScheme[] = [
-  {
-    id: 1,
-    name: "Простой старт",
-    layout: [
-      [BlockType.Normal, BlockType.Normal, BlockType.Normal, BlockType.Normal, BlockType.Normal, BlockType.Normal],
-      [BlockType.Normal, BlockType.Normal, BlockType.Normal, BlockType.Normal, BlockType.Normal, BlockType.Normal],
-    ],
-    settings: {
-      ballSpeed: 5,
-      lives: 3,
-    },
-  },
-
-  {
-    id: 2,
-    name: "Шахматка",
-    layout: [
-      [BlockType.Normal, BlockType.Empty, BlockType.Normal, BlockType.Empty, BlockType.Normal],
-      [BlockType.Empty, BlockType.Normal, BlockType.Empty, BlockType.Normal, BlockType.Empty],
-      [BlockType.Strong, BlockType.Strong, BlockType.Strong, BlockType.Strong, BlockType.Strong],
-    ],
-    settings: {
-      ballSpeed: 6,
-      paddleWidth: 100,
-    },
-  },
-
-  {
-    id: 3,
-    name: "Пирамида",
-    layout: [
-      [BlockType.Normal, BlockType.Normal, BlockType.Normal, BlockType.Normal, BlockType.Normal],
-      [BlockType.Empty, BlockType.Normal, BlockType.Normal, BlockType.Normal, BlockType.Empty],
-      [BlockType.Empty, BlockType.Empty, BlockType.Strong, BlockType.Empty, BlockType.Empty],
-    ],
-    settings: {
-      ballSpeed: 7,
-    },
-  },
-];
+export { levels, BlockType };
+export type { LevelScheme };
