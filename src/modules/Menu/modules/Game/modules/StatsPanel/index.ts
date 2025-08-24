@@ -1,4 +1,6 @@
 import { Container, Rectangle } from 'pixi.js';
+
+import { t } from '../../../../../../utils';
 import StatsPanelView from './view';
 
 class StatsPanel extends Container {
@@ -29,21 +31,21 @@ class StatsPanel extends Container {
   reset() {
     this.isRunning = false;
     this.elapsedTime = 0;
-    this.view.timeText.text = 'Time: 0s';
+    this.view.timeText.text = `${t('statsPanel.time')}: 0s`;
   }
 
   update(delta: number) {
     if (this.isRunning) {
       this.elapsedTime += delta / 60; // PIXI delta ≈ кадры, делим на 60 для секунд
-      this.view.timeText.text = `Time: ${this.elapsedTime.toFixed(1)}s`;
+      this.view.timeText.text = `${t('statsPanel.time')}: ${this.elapsedTime.toFixed(1)}s`;
     }
   }
 
   updateStats(score: number, lives: number, level: number = 1, highScore: number = 0) {
-    this.view.scoreText.text = `Score: ${score}`;
-    this.view.livesText.text = `Lives: ${lives}`;
-    this.view.levelText.text = `Level: ${level}`;
-    this.view.highScoreText.text = `High Score: ${highScore}`;
+    this.view.scoreText.text = `${t('statsPanel.score')}: ${score}`;
+    this.view.livesText.text = `${t('statsPanel.lives')}: ${lives}`;
+    this.view.levelText.text = `${t('statsPanel.level')}: ${level}`;
+    this.view.highScoreText.text = `${t('statsPanel.highScore')}: ${highScore}`;
   }
 }
 

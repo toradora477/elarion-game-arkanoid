@@ -16,5 +16,18 @@
     },
     "language": "Language",
     "close": "Close"
+  },
+  "statsPanel": {
+    "title": "STATS",
+    "time": "Time",
+    "score": "Score",
+    "lives": "Lives",
+    "level": "Level",
+    "highScore": "High Score",
+    "buttons": {
+      "start": "Start",
+      "stop": "Stop",
+      "reset": "Reset"
+    }
   }
 }
