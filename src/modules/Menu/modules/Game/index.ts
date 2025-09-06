@@ -47,6 +47,7 @@ export class Game {
     this.statsPanel = new StatsPanel({
       screen: this.statsScreen,
       side: 'right',
+      onBack: () => this.exitToMenu(),
     });
     this.stage.addChild(this.statsPanel);
 
@@ -60,6 +61,13 @@ export class Game {
     this.statsPanel.view.startButton.on('pointerdown', () => this.start());
     this.statsPanel.view.stopButton.on('pointerdown', () => this.pause());
     this.statsPanel.view.resetButton.on('pointerdown', () => this.reset());
+  }
+
+  private exitToMenu() {
+    this.running = false;
+    this.paused = false;
+    this.app.stage.removeChildren(); // очистим сцену
+    this.onCloseCallback(); // вызываем переданный коллбек
   }
 
   private setupKeyboardControls() {
