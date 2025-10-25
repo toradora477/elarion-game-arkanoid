@@ -2,6 +2,7 @@ import { Application, Container, Rectangle } from 'pixi.js';
 import { Blocks, Ball, Paddle } from './entities';
 import { StatsPanel } from './modules';
 import { levels } from '../../../../levels';
+import { audioManager } from '../../../../audio';
 
 export class Game {
   private app: Application;

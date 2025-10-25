@@ -1,4 +1,5 @@
 import { Application } from 'pixi.js';
+import { audioManager } from '../../audio';
 import { Game, Settings } from './modules';
 import MenuView from './view';
 

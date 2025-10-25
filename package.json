@@ -21,6 +21,7 @@
   },
   "homepage": "https://gitlab.com/toradora477/elarion-game-arkanoid#readme",
   "dependencies": {
+    "howler": "^2.2.4",
     "pixi.js": "7.2.4"
   },
   "devDependencies": {
