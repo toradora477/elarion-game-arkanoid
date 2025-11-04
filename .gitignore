@@ -122,4 +122,5 @@ dist-storybook/
 .heft/
 
 .idea
+release/
 __pycache__
