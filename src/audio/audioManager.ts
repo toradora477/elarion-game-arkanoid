@@ -1,27 +1,30 @@
+import menuMusic from '../assets/audio/menu.mp3';
+import gameMusic from '../assets/audio/game.mp3';
 import { Howl, Howler } from 'howler';
 
 class AudioManager {
   private static instance: AudioManager;
   private currentTrack: Howl | null = null;
-  private volume: number = 0.5; // громкость по умолчанию
+  private volume: number = 0.5;
+  private sounds: Record<string, Howl>;
 
-  private sounds = {
-    menu: new Howl({
-      src: ['/assets/audio/menu.mp3'],
-      loop: true,
-      volume: this?.volume ?? 0.5,
-    }),
-    game: new Howl({
-      src: ['/assets/audio/game.mp3'],
-      loop: true,
-      volume: this?.volume ?? 0.5,
-    }),
-    // можно добавить другие треки, например "gameOver"
-  };
+  private constructor() {
+    // создаём звуки внутри конструктора, где this уже доступен
+    this.sounds = {
+      menu: new Howl({
+        src: [menuMusic],
+        loop: true,
+        volume: this.volume,
+      }),
+      game: new Howl({
+        src: [gameMusic],
+        loop: true,
+        volume: this.volume,
+      }),
+      // можно добавить другие треки
+    };
+  }
 
-  private constructor() {}
-
-  // Singleton
   public static getInstance(): AudioManager {
     if (!AudioManager.instance) {
       AudioManager.instance = new AudioManager();
@@ -29,12 +32,15 @@ class AudioManager {
     return AudioManager.instance;
   }
 
-  public play(track: keyof typeof this.sounds) {
+  public play(track: keyof AudioManager['sounds']) {
     if (this.currentTrack) {
       this.currentTrack.stop();
     }
-    this.currentTrack = this.sounds[track];
-    this.currentTrack.play();
+    const newTrack = this.sounds[track];
+    if (newTrack) {
+      this.currentTrack = newTrack;
+      newTrack.play();
+    }
   }
 
   public stop() {
@@ -45,7 +51,7 @@ class AudioManager {
   }
 
   public setVolume(volume: number) {
-    this.volume = Math.min(Math.max(volume, 0), 1); // clamp [0,1]
+    this.volume = Math.min(Math.max(volume, 0), 1);
     Howler.volume(this.volume);
   }
 

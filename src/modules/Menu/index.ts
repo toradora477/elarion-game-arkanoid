@@ -11,8 +11,15 @@ class Menu {
     this.app = app;
     this.menuUI = new MenuView({ app });
 
+    // * --- Music ---
+    audioManager.stop(); // останавливаем, если игра играла что-то
+    audioManager.play('menu');
+
     this.menuUI.onStart(() => {
       this.destroy();
+
+      audioManager.stop();
+
       new Game({
         app: this.app,
         onClose: () => {

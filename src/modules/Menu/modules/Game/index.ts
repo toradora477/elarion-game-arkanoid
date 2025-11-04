@@ -55,6 +55,10 @@ export class Game {
     this.setupKeyboardControls();
     this.startGameLoop();
 
+    // * --- Music ---
+    audioManager.stop(); // останавливаем, если игра играла что-то
+    audioManager.play('game');
+
     // В начале шар прикреплён
     this.ball.attachToPaddle(this.paddle);
 
@@ -68,6 +72,7 @@ export class Game {
     this.running = false;
     this.paused = false;
     this.app.stage.removeChildren(); // очистим сцену
+    audioManager.stop();
     this.onCloseCallback(); // вызываем переданный коллбек
   }
 
