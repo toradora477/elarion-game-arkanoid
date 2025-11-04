@@ -7,12 +7,15 @@ class StatsPanel extends Container {
   view: StatsPanelView;
   private elapsedTime = 0;
   private isRunning = false;
+  private onBackCallback: () => void;
 
-  constructor({ screen, side = 'right' }: StatsPanel.Props) {
+  constructor({ screen, side = 'right', onBack }: StatsPanel.Props) {
     super();
 
     this.view = new StatsPanelView({ screen });
     this.addChild(this.view);
+
+    this.onBackCallback = onBack;
 
     // Кнопки (но теперь логика по сути в Game)
     this.view.startButton.on('pointerdown', () => this.start());
@@ -37,6 +40,7 @@ class StatsPanel extends Container {
 
   back() {
     this.isRunning = false;
+    this.onBackCallback();
   }
 
   update(delta: number) {
@@ -58,6 +62,7 @@ declare namespace StatsPanel {
   interface Props {
     screen: Rectangle;
     side?: Side;
+    onBack: () => void;
   }
 
   type Side = 'left' | 'right';
