@@ -7,7 +7,28 @@
     "test": "echo \"Error: no test specified\" && exit 1",
     "dev": "vite",
     "build": "vite build",
-    "electron:dev": "concurrently \"npm run dev\" \"wait-on http://localhost:5173 && electron .\""
+    "electron:dev": "concurrently \"npm run dev\" \"wait-on http://localhost:5173 && electron .\"",
+    "dist": "vite build && electron-builder"
+  },
+  "build": {
+    "appId": "com.elarion.arkanoid",
+    "productName": "Elarion Arkanoid",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "electron/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        "nsis"
+      ],
+      "icon": "assets/icon.ico",
+      "forceCodeSigning": false,
+      "signAndEditExecutable": false
+    }
   },
   "repository": {
     "type": "git",
@@ -21,12 +42,14 @@
   },
   "homepage": "https://gitlab.com/toradora477/elarion-game-arkanoid#readme",
   "dependencies": {
+    "howler": "^2.2.4",
     "pixi.js": "7.2.4"
   },
   "devDependencies": {
     "@types/pixi.js": "^5.0.0",
     "concurrently": "^9.2.0",
     "electron": "^37.2.5",
+    "electron-builder": "^26.0.12",
     "eslint": "^9.32.0",
     "eslint-config-prettier": "^10.1.8",
     "eslint-plugin-prettier": "^5.5.3",
