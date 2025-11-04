@@ -2,6 +2,7 @@ import { Application, Container, Rectangle } from 'pixi.js';
 import { Blocks, Ball, Paddle } from './entities';
 import { StatsPanel } from './modules';
 import { levels } from '../../../../levels';
+import { audioManager } from '../../../../audio';
 
 export class Game {
   private app: Application;
@@ -47,11 +48,16 @@ export class Game {
     this.statsPanel = new StatsPanel({
       screen: this.statsScreen,
       side: 'right',
+      onBack: () => this.exitToMenu(),
     });
     this.stage.addChild(this.statsPanel);
 
     this.setupKeyboardControls();
     this.startGameLoop();
+
+    // * --- Music ---
+    audioManager.stop(); // останавливаем, если игра играла что-то
+    audioManager.play('game');
 
     // В начале шар прикреплён
     this.ball.attachToPaddle(this.paddle);
@@ -60,6 +66,14 @@ export class Game {
     this.statsPanel.view.startButton.on('pointerdown', () => this.start());
     this.statsPanel.view.stopButton.on('pointerdown', () => this.pause());
     this.statsPanel.view.resetButton.on('pointerdown', () => this.reset());
+  }
+
+  private exitToMenu() {
+    this.running = false;
+    this.paused = false;
+    this.app.stage.removeChildren(); // очистим сцену
+    audioManager.stop();
+    this.onCloseCallback(); // вызываем переданный коллбек
   }
 
   private setupKeyboardControls() {
